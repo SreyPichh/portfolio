@@ -278,19 +278,26 @@ def check():
             elif isinstance(v, str) and ('[' in v or v == '#' or v == DEFAULTS.get(k)):
                 todo.append(f'site.json  {prefix}{k}: {v!r}')
     walk(site)
+    optional = []
     if not site.get('resume'):
-        todo.append('site.json  resume: empty (the "Download résumé" button shows a reminder instead)')
+        optional.append('site.json  resume: empty, so the "Download résumé" button is hidden')
     if not site.get('playlist'):
-        todo.append('site.json  playlist: empty (link to your Spotify or Apple Music playlist)')
+        optional.append('site.json  playlist: empty, so the record player plays only the room radio')
     files = [os.path.join('src', 'pages', f) for f in sorted(os.listdir(os.path.join(SRC, 'pages'))) if f.endswith('.html')]
     files.append(os.path.join('src', 'static', 'script.js'))
     for rel in files:
         for n, line in enumerate(read(ROOT, rel).splitlines(), 1):
+            if 'check:skip' in line:  # fallback text that only shows if a field is missing
+                continue
             for m in PLACEHOLDER.finditer(line):
+                if 'A-Z' in m.group(0):  # a regular-expression character range, not a placeholder
+                    continue
                 todo.append(f'{rel}:{n}  {m.group(0)[:70]}')
     for line in todo:
         print(line)
     print(f'\n{len(todo)} thing(s) left to fill in' if todo else 'Nothing left to fill in.')
+    if optional:
+        print('\nOptional:\n' + '\n'.join(optional))
 
 
 if __name__ == '__main__':

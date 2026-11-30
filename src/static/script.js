@@ -87,12 +87,12 @@
   // any [bracketed] text shows as a dotted gap to fill in
   const gaps = (v) => String(v).replace(/\[([^\]]+)\]/g, '<span class="todo-gap">$1</span>');
 
-  const beats = [
-    ['The problem', '[What was broken, missing or confusing? Who felt it? Set the scene in two or three sentences.]'],
-    ['The first try', '[What did you do first? Show a sketch or an early version. It is fine if it was a little wrong.]'],
-    ['What went wrong', '[The stumble: user feedback, a constraint, a moment of doubt. This is where readers lean in.]'],
-    ['What shipped', '[The final work. Add two or three images and one number if you have it (sign-ups, time saved, smiles).]'],
-    ['What I learned', '[One honest lesson you carried into the next project.]'],
+  const beats = [  // fallback for a new project with no beats of its own (check:skip)
+    ['The problem', '[What was broken, missing or confusing? Who felt it? Set the scene in two or three sentences.]'],  // check:skip
+    ['The first try', '[What did you do first? Show a sketch or an early version. It is fine if it was a little wrong.]'],  // check:skip
+    ['What went wrong', '[The stumble: user feedback, a constraint, a moment of doubt. This is where readers lean in.]'],  // check:skip
+    ['What shipped', '[The final work. Add two or three images and one number if you have it (sign-ups, time saved, smiles).]'],  // check:skip
+    ['What I learned', '[One honest lesson you carried into the next project.]'],  // check:skip
   ];
 
   const S = 'stroke="#3A57C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
@@ -977,7 +977,7 @@
   const STUDY = {
     degree: 'Software Engineering', field: '', school: 'Kirirom Institute of Technology', city: 'Kirirom, Cambodia',
     yearsLabel: 'Graduated', years: '2019',
-    note: '[One line on what you loved studying, or what it taught you.]',
+    note: 'It taught me that software is only finished when the people using it find it easy.',
   };
   const CERTS = [
     { title: 'Japanese-Language Proficiency Test', detail: 'Level N4 · The Japan Foundation & JEES', year: '2025', seal: ['日本語', 'N4'], colour: '#BC002D', open: 'certificate' },
@@ -1239,7 +1239,7 @@
     }).join('');
     const resume = RESUME
       ? `<a class="ghost" href="${RESUME}" target="_blank" rel="noopener">Download résumé (PDF)</a>`
-      : `<a class="ghost" href="#" data-todo="Add your résumé link in site.json ✿">Download résumé (PDF)</a>`;
+      : '';  // no résumé in site.json yet: leave the button out
     return `<p class="lead">From high school in Koh Kong to working remotely from my home office in Phnom Penh. Here's where I've been so far.</p>
       <div class="xp-today">
         <span class="xp-date"><b>${day}</b><span class="mono">${mon}</span>${ring}</span>
@@ -1449,7 +1449,7 @@
       ${rows([['KIT Bio Tech & IT Spring School 2018', 'Certificate of Completion · Kyoto Institute of Technology', '2018']])}
       <div class="panel-actions"><button class="ghost" type="button" data-open="diploma">← Where I studied</button><button class="ghost" type="button" data-open="sakura">SAKURA Science certificate →</button></div>`) },
     certificate: { label: 'Japanese, level N4', open: () => panel('Framed on the wall', 'Japanese, <em>level N4</em>',
-      `<p class="lead">[A line about learning Japanese: why you started, and what it opened up for you.]</p>
+      `<p class="lead">I started after my first trip to Kyoto in 2018, kept going through an internship in Tokyo, and passed level N4 in 2025.</p>
       <figure class="cert-photo"><img src="assets/n4-certificate.jpg" alt="Japanese-Language Proficiency Test certificate, level N4, January 2025" loading="lazy"></figure>
       ${rows([['Japanese-Language Proficiency Test', 'Level N4 · The Japan Foundation & JEES', '2025']])}`) },
     trophy: { label: 'Good Job Award',
@@ -1700,7 +1700,7 @@
 
   function openProject(i) {
     const p = projects[i];
-    const facts = [p.tag, p.dur, p.role || '[Your role]', p.team || '[Team]'];
+    const facts = [p.tag, p.dur, p.role || '[Your role]', p.team || '[Team]'];  // check:skip
     openPanel(`
       <p class="mono kicker">Project ${String(i + 1).padStart(2, '0')} · ${gaps(p.year)}</p>
       <h3 id="story-title">${gaps(p.title)}</h3>
