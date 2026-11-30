@@ -15,7 +15,7 @@ import os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 STATIC = os.path.join(ROOT, 'src', 'static')
-URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:5173/'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:5173/'
 
 CANDIDATES = [
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

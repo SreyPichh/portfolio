@@ -1,9 +1,9 @@
 /* =========================================================
    Sound for the home office, made live with the Web Audio API
    (no audio files, nothing to license):
-   - six soft lo-fi tunes for the record player, one per track,
-     with Rhodes-style chords, bass, a lazy beat, a little melody
-     and vinyl crackle
+   - six soft lo-fi tunes for the record player, one per track, each
+     with its own instruments and beat (electric piano, guitar, pads
+     and rain, a whistle, a muted synth, kalimba) and vinyl crackle
    - ambience outside the window: birdsong by day, crickets at night
    Browsers only allow sound after a click or key press, so nothing
    plays until the visitor turns sound on or drops the needle.
@@ -22,19 +22,27 @@
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
-  /* ---------- The six tunes: key (MIDI root), tempo, and a four-bar chord loop ---------- */
+  /* ---------- The six tunes ----------
+     Each has its own key (MIDI root), tempo, swing, four-bar chord loop, and a style that picks
+     the instruments and the beat (see playStep). cut is how warm/dark the sound is, room the reverb. */
   const Q = { maj7: [0, 4, 7, 11], maj9: [0, 4, 7, 11, 14], m7: [0, 3, 7, 10], m9: [0, 3, 7, 10, 14], dom9: [0, 4, 10, 14], m11: [0, 3, 10, 14, 17] };
   const SONGS = [
-    { root: 53, bpm: 70, seed: 11, prog: [[2, 'm9'], [7, 'dom9'], [0, 'maj9'], [9, 'm7']] },   // F: ii V I vi
-    { root: 50, bpm: 74, seed: 23, prog: [[0, 'maj7'], [9, 'm9'], [5, 'maj9'], [4, 'm7']] },   // D
-    { root: 48, bpm: 66, seed: 37, prog: [[9, 'm9'], [5, 'maj7'], [0, 'maj9'], [7, 'dom9']] }, // C
-    { root: 51, bpm: 64, seed: 41, prog: [[0, 'maj9'], [5, 'maj7'], [3, 'm11'], [7, 'm7']] },  // Eb, slow and dreamy
-    { root: 45, bpm: 76, seed: 59, prog: [[0, 'm9'], [5, 'm9'], [10, 'maj7'], [3, 'maj9']] },  // A minor
-    { root: 55, bpm: 70, seed: 67, prog: [[5, 'maj9'], [4, 'm7'], [2, 'm9'], [0, 'maj7']] },   // G
+    // 1 Morning coffee: electric piano, a lazy boom-bap beat, a little sine melody
+    { style: 'coffee', root: 53, bpm: 72, swing: .18, cut: 1500, room: .32, seed: 11, prog: [[2, 'm9'], [7, 'dom9'], [0, 'maj9'], [9, 'm7']] },
+    // 2 Window seat: a fingerpicked guitar, a bossa rim pattern and a breathy flute
+    { style: 'window', root: 50, bpm: 84, swing: .06, cut: 2300, room: .3, seed: 23, prog: [[0, 'maj7'], [9, 'm9'], [5, 'maj9'], [4, 'm7']] },
+    // 3 Rain on the sill: very slow, soft swelling pads, a few gentle bell notes, quiet rain, no drums
+    { style: 'rain', root: 48, bpm: 50, swing: .06, cut: 1000, room: .58, seed: 37, prog: [[9, 'm9'], [5, 'maj7'], [0, 'maj9'], [7, 'dom9']] },
+    // 4 Golden hour: slow half-time beat, warm pads and a long gliding whistle
+    { style: 'golden', root: 51, bpm: 58, swing: .15, cut: 1700, room: .6, seed: 41, prog: [[0, 'maj9'], [5, 'maj7'], [3, 'm11'], [7, 'm7']] },
+    // 5 Late-night commit: minor key, busy bass, tight drums, a muted synth and keyboard clicks
+    { style: 'night', root: 45, bpm: 86, swing: .2, cut: 1050, room: .24, seed: 59, prog: [[0, 'm9'], [5, 'm9'], [10, 'maj7'], [3, 'maj9']] },
+    // 6 Watering the monstera: bouncy kalimba, claps, a shaker and water drops
+    { style: 'monstera', root: 55, bpm: 94, swing: .1, cut: 2500, room: .28, seed: 67, prog: [[5, 'maj9'], [4, 'm7'], [2, 'm9'], [0, 'maj7']] },
   ];
-  const PENTA = [0, 2, 4, 7, 9];
+  const PENTA = [0, 2, 4, 7, 9], MINOR = [0, 3, 5, 7, 10];
 
-  let ctx = null, master, music, amb, lofi, noise, crackle, crackleGain, flutter, meter;
+  let ctx = null, master, music, amb, lofi, wet, noise, crackle, crackleGain, flutter, meter, rain = null;
   let enabled = false, wantsMusic = false, song = SONGS[0], songIndex = 0;
   let step = 0, nextTime = 0, timer = null, rand = rng(1);
   let daytime = 0.35, birdTimer = null, cricketTimer = null;
@@ -75,7 +83,7 @@
     // a soft room reverb under the music, so it blends instead of sounding dry and close
     const verb = ctx.createConvolver();
     verb.buffer = roomImpulse(2.6);
-    const wet = ctx.createGain(); wet.gain.value = .32;
+    wet = ctx.createGain(); wet.gain.value = .32;
     lofi.connect(verb).connect(wet).connect(master);
     amb = ctx.createGain(); amb.gain.value = .9;
     amb.connect(master);
@@ -172,31 +180,177 @@
     s.connect(f).connect(g).connect(music); s.start(t, Math.random()); s.stop(t + decay + .02);
   }
 
+  // a note that is struck and rings out: guitar, kalimba, music box
+  function strike(g, t, peak, decay, attack = .006) {
+    g.gain.value = 0.0001;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+  }
+  function partials(m, t, list, peak, decay, attack) {  // list: [type, frequency multiple, level]
+    const g = ctx.createGain(); g.connect(music);
+    strike(g, t, peak, decay, attack);
+    list.forEach(([type, mul, lvl]) => {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = mtof(m) * mul;
+      wobble(o);
+      const og = ctx.createGain(); og.gain.value = lvl;
+      o.connect(og).connect(g); o.start(t); o.stop(t + decay + .05);
+    });
+  }
+  const guitar = (m, t, vel = 1) => partials(m, t, [['triangle', 1, 1], ['sine', 2, .3], ['sine', 3, .08]], .05 * vel, 1.1);
+  const kalimba = (m, t, vel = 1) => partials(m, t, [['sine', 1, 1], ['sine', 4.2, .22]], .055 * vel, .55);
+  const musicBox = (m, t, vel = 1) => partials(m, t, [['sine', 1, 1], ['sine', 2.76, .3], ['sine', 5.4, .08]], .045 * vel, 1.9);
+  const softBell = (m, t, vel = 1) => partials(m, t, [['sine', 1, 1], ['sine', 2, .12]], .036 * vel, 3.2, .035);  // round and slow to fade
+
+  function pad(notes, t, dur, vel = 1) {  // two slightly detuned soft saws per note, slow to swell
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = .2;
+    f.connect(music);
+    notes.forEach((m) => {
+      const g = ctx.createGain(); g.connect(f);
+      env(g, t, .012 * vel, .9, 1, .85, 1.4, t + dur);
+      [-7, 7].forEach((cents) => {
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = cents;
+        wobble(o);
+        o.connect(g); o.start(t); o.stop(t + dur + 1.6);
+      });
+    });
+  }
+
+  function airy(m, t, dur, kind) {  // a flute (with breathy vibrato), a whistle (gliding up into the note) or a muted synth
+    const o = ctx.createOscillator();
+    o.type = kind === 'synth' ? 'sawtooth' : kind === 'flute' ? 'triangle' : 'sine';
+    const f0 = mtof(m);
+    if (kind === 'whistle') { o.frequency.setValueAtTime(f0 * .94, t); o.frequency.exponentialRampToValueAtTime(f0, t + .18); }
+    else o.frequency.value = f0;
+    const vib = ctx.createOscillator(), vd = ctx.createGain();
+    vib.frequency.value = kind === 'synth' ? 4.2 : 5.2; vd.gain.value = kind === 'synth' ? 4 : 11;
+    vib.connect(vd).connect(o.detune);
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass';
+    f.frequency.value = kind === 'synth' ? 820 : 2200; f.Q.value = kind === 'synth' ? 3 : .5;
+    const g = ctx.createGain();
+    const peak = kind === 'synth' ? .045 : kind === 'flute' ? .05 : .04;
+    env(g, t, peak, kind === 'synth' ? .02 : .14, .5, .6, .45, t + dur);
+    o.connect(f).connect(g).connect(music);
+    o.start(t); vib.start(t); o.stop(t + dur + .5); vib.stop(t + dur + .5);
+  }
+
+  function rim(t, vol = .05) {  // a woody click
+    hiss(t, 'bandpass', 1900, 5, vol, .045);
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = 820;
+    const g = ctx.createGain(); strike(g, t, vol * .6, .04);
+    o.connect(g).connect(music); o.start(t); o.stop(t + .06);
+  }
+
+  // little sounds from the room, outside the music's warm filter
+  function click(t, vol) {  // one key on a keyboard
+    const s2 = ctx.createBufferSource(); s2.buffer = noise;
+    const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600;
+    const g = ctx.createGain(); strike(g, t, vol, .03);
+    s2.connect(f).connect(g).connect(master); s2.start(t, Math.random()); s2.stop(t + .05);
+  }
+  function drop(t, vol) {  // a water drop: a quick falling blip
+    const o = ctx.createOscillator(); o.type = 'sine';
+    const f0 = 1300 + Math.random() * 900;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .45, t + .07);
+    const g = ctx.createGain(); strike(g, t, vol, .09);
+    o.connect(g).connect(master); o.start(t); o.stop(t + .12);
+  }
+  function startRain() {  // steady soft rain against the window
+    if (rain) return;
+    const src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 650;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(hp).connect(lp).connect(g).connect(master); src.start();
+    g.gain.setTargetAtTime(.026, ctx.currentTime, 1.5);
+    rain = { src, g };
+  }
+  function stopRain() {
+    if (!rain) return;
+    const r = rain; rain = null;
+    r.g.gain.setTargetAtTime(0, ctx.currentTime, .3);
+    r.src.stop(ctx.currentTime + 1.5);
+  }
+
   /* ---------- The beat: eighth-note steps, swung, scheduled a little ahead ---------- */
   function playStep(s, t) {
-    const beat = 60 / song.bpm, bar = Math.floor(s / 8) % song.prog.length, pos = s % 8;
+    const beat = 60 / song.bpm, half = beat / 4, bar = Math.floor(s / 8) % song.prog.length, pos = s % 8;
     const [deg, quality] = song.prog[bar];
     const root = song.root + deg;
-    if (pos === 0) {
-      keys(Q[quality].map((iv) => root + iv + (root + iv > 72 ? -12 : 0)), t, beat * 2.6);
-      bass(root - 12 - (root - 12 > 47 ? 12 : 0), t, beat * 1.4);
-    }
-    if (pos === 5 && rand() < .55) keys(Q[quality].slice(1).map((iv) => root + iv + (root + iv > 72 ? -12 : 0)), t, beat * .9, .7);
-    if (pos === 4) bass(root - 12 - (root - 12 > 47 ? 12 : 0) + (rand() < .3 ? 7 : 0), t, beat * .9);
-    if (pos === 0 || (pos === 5 && rand() < .6)) kick(t);
-    if (pos === 2 || pos === 6) hiss(t + .015, 'bandpass', 1300, .5, .055, .32);        // a soft brushed snare, laid back
-    if (pos % 2 === 0) hiss(t, 'bandpass', 5200, .7, .012, .07);                       // a faint shaker on the beat
-    // a sparse little melody from the pentatonic scale, different every bar but the same every play
-    if (pos % 2 === 0 && rand() < .32) {
-      const m = song.root + 24 + PENTA[Math.floor(rand() * PENTA.length)] + (rand() < .25 ? 12 : 0);
-      lead(m, t, beat * (rand() < .5 ? .9 : 1.8));
+    const chord = Q[quality].map((iv) => root + iv + (root + iv > 72 ? -12 : 0)).sort((x, y) => x - y);
+    const low = root - 12 - (root - 12 > 47 ? 12 : 0);
+    const tune = (scale, octave = 24) => song.root + octave + scale[Math.floor(rand() * scale.length)] + (rand() < .25 ? 12 : 0);
+
+    switch (song.style) {
+      case 'coffee':  // the original: Rhodes, boom-bap, shaker
+        if (pos === 0) { keys(chord, t, beat * 2.6); bass(low, t, beat * 1.4); }
+        if (pos === 5 && rand() < .55) keys(chord.slice(1), t, beat * .9, .7);
+        if (pos === 4) bass(low + (rand() < .3 ? 7 : 0), t, beat * .9);
+        if (pos === 0 || (pos === 5 && rand() < .6)) kick(t);
+        if (pos === 2 || pos === 6) hiss(t + .015, 'bandpass', 1300, .5, .055, .32);
+        if (pos % 2 === 0) hiss(t, 'bandpass', 5200, .7, .012, .07);
+        if (pos % 2 === 0 && rand() < .32) lead(tune(PENTA), t, beat * (rand() < .5 ? .9 : 1.8));
+        break;
+
+      case 'window': {  // fingerpicked guitar rolling through the chord, bossa rims, flute
+        const pick = [0, 2, 1, 3, 2, 1, 3, 2][pos] % chord.length;
+        guitar(pos === 0 ? chord[pick] : chord[pick] + 12 - (chord[pick] + 12 > 79 ? 12 : 0), t, pos === 0 ? 1 : .65);
+        if (pos === 0) guitar(low + 12, t, .9);
+        if (pos === 0 || pos === 4) bass(low, t, beat * .9);
+        if (pos === 3) bass(low + 7, t, beat * .5);
+        if (pos === 0 || (pos === 3 && rand() < .7)) kick(t);
+        if (pos === 2 || pos === 5 || (pos === 7 && rand() < .5)) rim(t, .04);
+        hiss(t, 'bandpass', 6000, .8, .008, .05);
+        if ((pos === 0 || pos === 4) && rand() < .45) airy(tune(PENTA), t, beat * (rand() < .5 ? 1.5 : 3), 'flute');
+        break;
+      }
+
+      case 'rain':  // slow pads swelling under quiet rain, a few round bell notes, no drums at all
+        if (pos === 0) { pad(chord, t, beat * 3.95, .85); bass(low, t, beat * 3.4); }
+        if ((pos === 2 || pos === 6) && rand() < .4) softBell(song.root + 24 + PENTA[Math.floor(rand() * PENTA.length)], t, .8);
+        if (rand() < .04) drop(t + rand() * beat / 2, .008);
+        break;
+
+      case 'golden':  // slow half-time, pad and soft keys together, a long whistle
+        if (pos === 0) { pad(chord, t, beat * 3.9, .8); keys(chord, t + .04, beat * 3, .55); bass(low, t, beat * 2.6); }
+        if (pos === 6 && rand() < .5) bass(low + 7, t, beat * .9);
+        if (pos === 0 || (pos === 7 && rand() < .4)) kick(t);
+        if (pos === 4) hiss(t + .02, 'bandpass', 1200, .5, .05, .45);
+        if (pos % 2 === 1) hiss(t, 'bandpass', 4800, .7, .007, .08);
+        if ((pos === 0 || pos === 4) && rand() < .5) airy(tune(PENTA), t, beat * (rand() < .5 ? 2 : 3), 'whistle');
+        break;
+
+      case 'night': {  // minor and busy: walking bass, tight drums, short stabs, keyboard clicks
+        if (pos === 0) keys(chord, t, beat * .7, .9);
+        if ((pos === 3 || pos === 6) && rand() < .7) keys(chord.slice(1), t, beat * .4, .7);
+        const walk = [0, null, 12, 7, 0, null, 10, 7][pos];
+        if (walk !== null) bass(low + walk, t, beat * .45);
+        if (pos === 0 || pos === 5 || (pos === 3 && rand() < .6)) kick(t);
+        if (pos === 2 || pos === 6) hiss(t, 'bandpass', 1800, .9, .06, .17);
+        hiss(t, 'highpass', 7000, .7, pos % 2 ? .016 : .008, pos === 7 ? .16 : .045);
+        if (pos % 2 === 0 && rand() < .3) airy(tune(MINOR), t, beat * (rand() < .5 ? .7 : 1.4), 'synth');
+        if (rand() < .3) { const n = 1 + Math.floor(rand() * 4); for (let k = 0; k < n; k++) click(t + k * (.06 + rand() * .05), .012); }
+        break;
+      }
+
+      case 'monstera':  // bouncy kalimba, claps, a shaker on every step, water drops
+        kalimba(chord[[0, 2, 1, 3, 2, 1, 3, 2][pos] % chord.length] + 12, t, pos % 2 ? .6 : .9);
+        if (pos % 2 === 1 && rand() < .4) kalimba(chord[(pos + 1) % chord.length] + 12, t + half, .45);
+        if (pos === 0) keys(chord, t, beat * 1.6, .45);
+        if (pos === 0 || pos === 3 || pos === 4) bass(low + (pos === 3 ? 7 : 0), t, beat * .5);
+        if (pos === 0 || pos === 4) kick(t);
+        if (pos === 2 || pos === 6) { hiss(t, 'bandpass', 1500, .7, .05, .12); hiss(t + .012, 'bandpass', 1700, .7, .04, .1); }
+        hiss(t, 'bandpass', 6200, .8, pos % 2 ? .014 : .009, .05);
+        if (pos % 2 === 0 && rand() < .35) musicBox(tune(PENTA, 36), t, .6);
+        if (rand() < .07) drop(t + rand() * beat / 2, .02);
+        break;
     }
   }
 
   function scheduler() {
     const eighth = 60 / song.bpm / 2;
     while (nextTime < ctx.currentTime + .25) {
-      const swing = step % 2 ? eighth * .18 : 0;
+      const swing = step % 2 ? eighth * song.swing : 0;
       playStep(step, nextTime + swing);
       nextTime += eighth;
       step++;
@@ -211,6 +365,9 @@
     music.gain.cancelScheduledValues(ctx.currentTime);
     crackleGain.gain.cancelScheduledValues(ctx.currentTime);
     music.gain.setTargetAtTime(1, ctx.currentTime, .25);
+    lofi.frequency.setTargetAtTime(song.cut, ctx.currentTime, .1);  // each tune has its own warmth and room
+    wet.gain.setTargetAtTime(song.room, ctx.currentTime, .1);
+    if (song.style === 'rain') startRain(); else stopRain();
     crackleGain.gain.setTargetAtTime(.16, ctx.currentTime, .3);
     timer = setInterval(scheduler, 25);
     scheduler();
@@ -219,6 +376,7 @@
   function stopMusic() {
     if (!ctx) return;
     clearInterval(timer); timer = null;
+    stopRain();
     music.gain.setTargetAtTime(0, ctx.currentTime, .12);
     crackleGain.gain.setTargetAtTime(0, ctx.currentTime, .2);
   }

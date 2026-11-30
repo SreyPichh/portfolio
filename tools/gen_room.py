@@ -985,7 +985,7 @@ w('''
         </g>''')
 # --- row 2 right: trophy + stacked books
 w('''        <!-- Crystal award on a round LED base: click to switch the RGB light on (the crystal turns) -->
-        <g class="obj lift award" id="o-trophy" data-id="trophy" tabindex="0" role="button" aria-label="Crystal award: kind words">
+        <g class="obj lift award" id="o-trophy" data-id="trophy" tabindex="0" role="button" aria-label="Crystal award: Good Job Award">
           <ellipse class="award-glow" cx="350" cy="497" rx="34" ry="14" fill="currentColor" filter="url(#soft)"/>
           <!-- the crystal is a real 4-sided block; script.js recomputes the faces as it turns -->
           <g id="crystal3d">

@@ -26,8 +26,8 @@
   },
 
   "_url_note": "The address the site will live at, with no slash at the end. Used for link previews and the sitemap.",
-  "url": "https://yourname.com",
+  "url": "https://sreypichh.github.io/portfolio",
 
   "_basePath_note": "Leave as / unless the site lives in a sub-folder, e.g. /portfolio/ on GitHub Pages project sites.",
-  "basePath": "/"
+  "basePath": "/portfolio/"
 }

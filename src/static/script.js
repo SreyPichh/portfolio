@@ -25,14 +25,14 @@
     { title: 'This portfolio', tag: 'Personal website', dur: 'In progress', year: '2026', icon: 'laptop',
       cover: 'assets/project-portfolio.jpg', coverPos: '30% 50%', coverAlt: 'The home page: an illustrated home office with a bookshelf, a window, a desk and a monstera',
       summary: 'My portfolio, made as a cosy home office you can explore. Click the things in the room to find out about me.',
-      role: 'Design & build', team: 'Solo', tools: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Python'],
+      role: 'Design & build', team: 'Solo', tools: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Web Audio', 'Python'],
       links: [{ label: 'Step into the office', href: 'index.html' }, { label: 'See the code on GitHub ↗', href: 'https://github.com/SreyPichh/portfolio', ext: true }],
       beats: [
-        ['The idea', '[Why a home office? What you wanted people to feel when they land on your portfolio.]'],
+        ['The idea', 'I work remotely from my home office in Phnom Penh, so that’s where I wanted people to meet me. Instead of a list of jobs and skills, you step into the room where I actually work and get to know me by looking around: the books I read, the places I’ve been, the music on the record player.'],
         ['What’s in the room', 'Seventeen things to find. The books open my About page, the monitor my work, and the calendar my experience. The wall clock turns the day from dawn to night, the plant can be watered, and the record player spins.'],
-        ['How it’s built', 'A small static site in plain HTML, CSS and JavaScript. The whole room is one SVG drawing, and a short Python script builds the pages and draws the room.'],
-        ['What was tricky', '[The hardest part to get right, and how you solved it.]'],
-        ['What I learned', '[One honest lesson you are taking into the next project.]'],
+        ['How it’s built', 'A small static site in plain HTML, CSS and JavaScript. The whole room is one SVG drawing, and a short Python script builds the pages and draws the room. The music on the record player isn’t recorded: six lo-fi tunes are played live in the browser with the Web Audio API.'],
+        ['What was tricky', 'Making one drawing feel right everywhere. The room has to work on a wide screen and on a phone, where it pans side to side, and at every hour, as the light moves from dawn to night. Each of the seventeen things also had to be easy to find and to use with a keyboard, not only with a mouse.'],
+        ['What I learned', 'The small details are what make a site feel alive: a plant that sways, a lamp that switches on, a record that really plays. And to check everything on a phone and at night, not only on my own screen in the daytime.'],
       ],
       art: 'linear-gradient(160deg,#FCF3D6,#F3DC94)' },
     { title: 'Technical documents, always up to date', tag: 'Internal system', dur: '3 weeks', year: '2026', icon: 'docs',
@@ -41,10 +41,10 @@
       role: 'Design & build', team: 'Solo',
       beats: [
         ['The problem', 'Technical documents from headquarters were changing and being updated all the time. Keeping up with every change had become an urgent problem inside the company: technical staff and distributors needed to know they were working from the latest information.'],
-        ['What I built', 'A system that gives NSK’s technical staff and distributors one place to get up-to-date technical information. [How it works in a sentence or two: where the documents live, and how people find the latest version.]'],
-        ['What was tricky', '[The hardest part to get right, and how you solved it.]'],
-        ['What changed', '[What is different now: time saved, fewer outdated documents, how many people use it. One number if you have it.]'],
-        ['What I learned', '[One honest lesson you are taking into the next project.]'],
+        ['What I built', 'A technical information portal that gives NSK’s technical staff and distributors one place to get up-to-date documents. Staff publish and update documents from an admin side. Distributors search by document number, title, model or order code, browse by product category, and see at a glance what is new or updated in the last 30 days. Each distributor only sees the published documents meant for their region.'],
+        ['What was tricky', 'Keeping one source of truth. Documents change often, so each one needed a clear version, and the portal had to show only the latest while making it obvious what had changed. Deciding who sees what, by role and by region, took the most thought.'],
+        ['What changed', 'Technical staff and distributors now look in one place instead of waiting for documents to be passed along, and they can see straight away what is new or updated. Fewer people end up working from an old version.'],
+        ['What I learned', 'Good search matters more than good folders. Most people arrive with a document number or a model name in mind, so making search quick and forgiving helped more than any menu.'],
       ],
       art: 'linear-gradient(160deg,#E4ECFA,#B9CCF1)' },
     { title: 'A QR price list for Expodent', tag: 'Exhibition tool', dur: '2 weeks', year: '2025', icon: 'qr', front: 'qr',
@@ -53,20 +53,21 @@
       beats: [
         ['The problem', 'Every Expodent in India brings a huge number of visitors, and each of them has questions about the products: what it is, what it costs, and whether there is a promotion.'],
         ['What I built', 'A price list system made with Google Apps Script. It shows the price of every product and makes a QR code for each one. At the exhibition, a customer scans the code to see the product’s information, promotion and price, and can send an inquiry straight from a form in the same app.'],
-        ['What was tricky', '[The hardest part to get right, and how you solved it.]'],
-        ['What changed', 'Visitors could find their own answers with one scan, which cut down on customers’ questions and helped them at the booth. [One number if you have it: scans, inquiries sent, products listed.]'],
-        ['What I learned', '[One honest lesson you are taking into the next project.]'],
+        ['What was tricky', 'Making it work for a crowd, on their own phones. Each QR code had to open quickly on a busy exhibition network, and each product page had to be clear at a glance on a small screen. Keeping prices and promotions in one place also meant they could change during the show without reprinting a single code.'],
+        ['What changed', 'Visitors could find their own answers with one scan, which cut down on customers’ questions and helped them at the booth. Inquiries came straight in through the form, so no one had to note them down by hand.'],
+        ['What I learned', 'The best help at a busy booth is the kind visitors can find on their own. And a simple tool, built quickly with Google Apps Script, can make a real difference at an event.'],
       ],
       art: 'linear-gradient(160deg,#E6F4EC,#B7DDC6)' },
     { title: 'A digital flip catalogue', tag: 'Digital catalogue', dur: '6 months', year: '2024', icon: 'book', front: 'flip',
       summary: 'An online catalogue that turns pages like a real book, so fewer copies need printing. Every customer can open it from a link or a QR code.',
       role: 'Design & build', team: 'Solo', tools: ['Photoshop', 'Illustrator', 'InDesign', 'HTML flipbook'],
+      links: [{ label: 'See the award in the office', href: 'index.html?open=trophy' }],
       beats: [
-        ['The problem', 'The catalogue was printed on paper, so only the customers holding a copy could see it. [Why else printed copies were a problem: printing cost, reprints when products change, customers far away.]'],
+        ['The problem', 'The catalogue was printed on paper, so only the customers holding a copy could see it. Every time a product or price changed, the printed copies went out of date, and sending out new ones took time and money.'],
         ['What I built', 'A digital version of the catalogue that turns pages like a real book. I designed the pages in Photoshop, Illustrator and InDesign, then published them as an HTML flipbook. Customers open it from a link or by scanning a QR code. I made it on my own, as the only IT engineer in the company.'],
-        ['What was tricky', '[The hardest part to get right, and how you solved it.]'],
-        ['What changed', 'Fewer printed catalogues, and every customer can open the catalogue from a link or a QR code. [One number if you have it: pages, products, views, or printed copies saved.]'],
-        ['What I learned', '[One honest lesson you are taking into the next project.]'],
+        ['What was tricky', 'Turning a print layout into something that reads well on any screen. Pages designed for paper had to stay sharp when zoomed in on a phone, and the whole catalogue had to stay light enough to open quickly. Checking every name, price and photo, page after page, took patience.'],
+        ['What changed', 'Fewer printed catalogues, and every customer can open the catalogue from a link or a QR code. The work also earned me a Good Job Award from NSK Nakanishi in 2024.'],
+        ['What I learned', 'Careful, quiet work counts. Nobody notices a catalogue with no mistakes, but everyone notices a wrong price. Now I try to make things clear for the people who use them, not only finished.'],
       ],
       art: 'linear-gradient(160deg,#FBE6EC,#F2BFCF)' },
     { title: 'Selling land, three pins at a time', tag: 'Mobile app', dur: '8 months', year: '2023', icon: 'pin', front: 'land',
@@ -76,9 +77,9 @@
         ['The problem', 'Property was sold through traditional real estate advertising. The idea was to move selling online, so owners could list their land or property themselves, from their phone.'],
         ['What we built', 'A mobile app for selling property, built with Flutter. What makes it different: the owner marks their land with three points on the map, the app calculates the land area, and the owner checks it and sets the selling price. An API and a web admin sit behind the app.'],
         ['The team', 'I led the project at the company I worked for at the time, with a team of three: a frontend developer, an API developer and a developer building the web admin. We built it in 8 months.'],
-        ['What was tricky', '[The hardest part to get right, and how you solved it. Getting the area right from three points, perhaps?]'],
-        ['What changed', '[What happened after launch: how many listings or users, or what the company did with it.]'],
-        ['What I learned', '[One honest lesson about leading a team that you are taking into the next project.]'],
+        ['What was tricky', 'Making the three pins easy and the area believable. Owners are not surveyors, so placing a point on the map had to feel simple on a small screen, and the area had to come out right every time. That is why the owner checks the result before setting a price. Keeping the app, the API and the web admin in step, with three people building them, was its own puzzle.'],
+        ['What changed', 'Owners could list their land from their phone instead of waiting on traditional advertising, and buyers could see its size before they asked. The company had its own online place to sell property.'],
+        ['What I learned', 'Leading means making the work clear for others, not doing it all myself. Agreeing early on how the app, the API and the web admin talk to each other saved us a lot of rework. And the people building it need to understand the user as well as I do.'],
       ],
       art: 'linear-gradient(160deg,#ECE8FB,#CFC6F2)' },
   ];
@@ -463,7 +464,7 @@
     dialog.querySelector('.story-inner').scrollTop = 0;
     peekSync = null;
     if (body.querySelector('.peek')) mountPeek();
-    if (body.querySelector('.bq-stage')) mountBouquet();
+    if (body.querySelector('.bq-stage')) mountBouquet(); if (body.querySelector('.aw-stage')) mountAward();
   }
   const panel = (kicker, title, html) => `<p class="mono kicker">${kicker}</p><h3 id="story-title">${title}</h3>${html}`;
   const rows = (list) => `<ul class="rows">${list.map((r) => `<li><div class="row"><b>${r[0]}</b><span>${r[1]}</span><i class="mono">${r[2] || ''}</i></div></li>`).join('')}</ul>`;
@@ -476,19 +477,23 @@
   const replay = (node, cls) => { node.classList.remove(cls); void node.getBoundingClientRect(); node.classList.add(cls); };
 
   /* ---------- The playlist on the record player: edit these ----------
-     len is the track length (m:ss). The "Listen" button uses "playlist" in site.json. */
+     The six tracks are the room's own tunes, made live in the browser by sound.js:
+     track 1 plays the first tune there, track 2 the second, and so on.
+     len is how long the record plays a track before moving on (m:ss).
+     scene picks the sleeve art while it plays (coffee, window, rain, golden, night, monstera).
+     Add a Spotify, YouTube or Apple Music link as "playlist" in site.json for a "My playlist" tab. */
   const PLAYLIST = {
     title: 'Desk sessions', volume: 'Vol. 01',
     sides: [
       { name: 'Side A', tracks: [
-        { title: '[Song title]', artist: '[Artist]', len: '3:42', mood: '[Genre]', note: '[Why this one is on repeat, in one line.]' },
-        { title: '[Song title]', artist: '[Artist]', len: '4:05', mood: '[Genre]', note: '[What you are usually doing when it plays.]' },
-        { title: '[Song title]', artist: '[Artist]', len: '2:58', mood: '[Genre]', note: '[A memory it brings back.]' },
+        { title: 'Morning coffee', artist: 'Room radio', len: '3:42', mood: 'Warm', note: 'The first cup, the inbox, and the sun coming in sideways.', scene: 'coffee' },
+        { title: 'Window seat', artist: 'Room radio', len: '4:05', mood: 'Breezy', note: 'For watching the clouds drift past between tasks.', scene: 'window' },
+        { title: 'Rain on the sill', artist: 'Room radio', len: '2:58', mood: 'Mellow', note: 'Slow and soft, like an afternoon shower.', scene: 'rain' },
       ] },
       { name: 'Side B', tracks: [
-        { title: '[Song title]', artist: '[Artist]', len: '5:11', mood: '[Genre]', note: '[The one for deep focus.]' },
-        { title: '[Song title]', artist: '[Artist]', len: '3:27', mood: '[Genre]', note: '[The one for a slow Sunday.]' },
-        { title: '[Song title]', artist: '[Artist]', len: '4:33', mood: '[Genre]', note: '[The one you never skip.]' },
+        { title: 'Golden hour', artist: 'Room radio', len: '5:11', mood: 'Dreamy', note: 'When the light turns orange and the day winds down.', scene: 'golden' },
+        { title: 'Late-night commit', artist: 'Room radio', len: '3:27', mood: 'Moody', note: 'Desk lamp on, deep focus, one more thing to fix.', scene: 'night' },
+        { title: 'Watering the monstera', artist: 'Room radio', len: '4:33', mood: 'Sunny', note: 'Easy and green. The plant’s favourite.', scene: 'monstera' },
       ] },
     ],
   };
@@ -538,8 +543,8 @@
           </button></li>`; }).join('')}</ol>
       </div>`).join('');
     const listen = PLAYLIST_URL
-      ? `<a class="ghost" href="${PLAYLIST_URL}" target="_blank" rel="noopener">Open in ${EMBED ? EMBED.name : 'a new tab'} ↗</a>`
-      : `<a class="ghost" href="#" data-todo="Add your playlist link in site.json ✿">Listen to the playlist ↗</a>`;
+      ? `<div class="panel-actions"><a class="ghost" href="${PLAYLIST_URL}" target="_blank" rel="noopener">Open in ${EMBED ? EMBED.name : 'a new tab'} ↗</a></div>`
+      : '';
     const mine = EMBED ? `
       <div class="deck-tabs" role="tablist" aria-label="What to play">
         <button class="deck-tab" type="button" role="tab" id="tab-mine" aria-controls="pane-mine" aria-selected="true" data-tab="mine">My playlist</button>
@@ -549,7 +554,7 @@
         <div class="embed-slot embed-${EMBED.kind}" id="embed-slot">${embedCover()}</div>
       </div>` : '';
     return `
-      <p class="lead">${EMBED ? 'Soft, calm and mostly instrumental: what plays while I work.' : "What's playing while I work. Pick a track."}</p>
+      <p class="lead">${EMBED ? 'Soft, calm and mostly instrumental: what plays while I work.' : 'The room’s own tunes: soft lo-fi made right here in your browser. Pick a track.'}</p>
       ${mine}
       <div class="deck-pane" id="pane-radio" role="tabpanel"${EMBED ? ' aria-labelledby="tab-radio" hidden' : ''}>
       ${EMBED ? '<p class="radio-note">The room\'s own tunes: soft lo-fi made right here in your browser.</p>' : ''}
@@ -559,7 +564,7 @@
           <div class="sleeve-art">
             <span class="mono sleeve-vol">${PLAYLIST.volume}</span>
             <b class="sleeve-title">${PLAYLIST.title.replace(/ (\S+)$/, ' <em>$1</em>')}</b>
-            <span class="sleeve-sun"></span><span class="sleeve-hill"></span><span class="sleeve-hill h2"></span>
+            <span class="sleeve-fx"></span><span class="sleeve-sun"></span><span class="sleeve-leaf"></span><span class="sleeve-hill"></span><span class="sleeve-hill h2"></span>
           </div>
         </div>
         <div class="np" aria-live="polite">
@@ -578,7 +583,7 @@
       </div>
       <div class="sides">${sides}</div>
       </div>
-      <div class="panel-actions">${listen}</div>`;
+      ${listen}`;
   }
   function embedCover() {
     return `
@@ -603,6 +608,7 @@
     const q = (sel) => deck.querySelector(sel);
     const tr = TRACKS[deckState.i], len = secs(tr.len), on = recordPlaying() && !deckState.external;
     deck.classList.toggle('playing', on);
+    deck.dataset.scene = tr.scene || '';
     q('.np-title').textContent = tr.title;
     q('.np-artist').textContent = tr.artist;
     q('.np-note').textContent = tr.note;
@@ -1322,11 +1328,21 @@
   /* ---------- The thank-you bouquet: edit these ----------
      Anything still in [brackets] shows as a dotted gap to fill in. */
   const BOUQUET = {
-    story: '[A short story about this bouquet: who gave it to you, and why.]',
-    card: '[The line written on the card that came with it.]',
-    from: '[From whom]',
-    when: '[When]',
-    meant: '[What that thank-you meant to you, in a sentence or two.]',
+    story: 'After their final thesis defense, the five Software Engineering students I mentored gave me this bouquet, with a card tucked in among the flowers.',
+    card: 'We truly couldn’t have made it without you!',   // the short line on the envelope card
+    from: 'Ying, Rith, Seav Long, Kim Hak & Saknan',
+    when: '2026',
+    // the whole card, as they wrote it
+    letter: {
+      to: 'To our Pretty Mentor, Supervisor, Lecturer, Sister,',
+      body: [
+        'Having you as our mentor has truly been one of the biggest blessings of our university journey. Thank you from the bottom of our hearts for your endless patience, warmth, and dedication in guiding us through our thesis.',
+        'During the moments when we felt overwhelmed or unsure, you didn’t just teach us you stood by us, believed in us, and gave us the strength and confidence to stand tall and present our work. We will always carry your kindness and lessons with us, and we truly couldn’t have made it without you!',
+      ],
+      close: 'With all our love and gratitude,',
+      names: 'Ying, Rith, Seav Long, Kim Hak, Saknan',
+    },
+    meant: 'Watching the five of them stand up and present their thesis with confidence was the best part of mentoring them. This card sits on my shelf as a reminder that a little patience, and believing in someone, can go a long way.',
   };
   const todo = (v) => /^\[.*\]$/.test(v) ? `<span class="todo-gap">${v.slice(1, -1)}</span>` : v;
 
@@ -1349,6 +1365,13 @@
         </button>
       </div>
       <p class="mono bq-from">From ${todo(b.from)} · ${todo(b.when)}</p>
+      ${b.letter ? `
+      <figure class="bq-letter">
+        <figcaption class="mono">The whole card</figcaption>
+        <p class="bq-to">${b.letter.to}</p>
+        ${b.letter.body.map((para) => `<p>${para}</p>`).join('')}
+        <p class="bq-close">${b.letter.close}<br><b>${b.letter.names}</b></p>
+      </figure>` : ''}
       <p>${todo(b.meant)}</p>
       <div class="panel-actions"><a class="ghost" href="contact.html">Write me a letter ↗</a></div>`;
   }
@@ -1367,6 +1390,42 @@
       env.setAttribute('aria-expanded', open);
       hint.textContent = open ? 'Close the card' : 'Open the card';
     });
+  }
+
+  /* ---------- The crystal award: edit these ---------- */
+  const AWARD = {
+    title: 'Good Job Award', from: 'NSK Nakanishi', year: '2024', for: 'Digital catalogue editing',
+    story: 'In 2024, NSK Nakanishi gave me a Good Job Award for turning our product catalogue into a digital flipbook. Every name, price and photo checked, page after page.',
+    project: 4,   // the Work page postcard it links to (No. 04, the flip catalogue)
+  };
+  function awardPanel() {
+    const a = AWARD, name = document.body.dataset.name || '';
+    return `<p class="lead">${a.story}</p>
+      <div class="aw-stage">
+        <div class="aw-art" aria-hidden="true"><span class="aw-floor"></span><svg viewBox="316 440 68 84"></svg></div>
+        <div class="aw-plaque">
+          <p class="mono aw-kicker">${a.title}</p>
+          ${name ? `<p class="aw-name">${name}</p>` : ''}
+          <p class="aw-for">for ${a.for.toLowerCase()}</p>
+          <p class="mono aw-meta">${a.from} · ${a.year}</p>
+        </div>
+      </div>
+      <a class="aw-project" href="work.html?project=${a.project}">
+        <svg viewBox="0 0 100 100" aria-hidden="true">${icons.book}</svg>
+        <span><small class="mono">The project behind it</small><b>A digital flip catalogue</b><span>6 months · 2024 · Photoshop, Illustrator, InDesign</span></span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <div class="panel-actions"><button class="ghost" type="button" data-award-off>Switch the award light off</button></div>`;
+  }
+  function mountAward() {
+    const svg = body.querySelector('.aw-art svg'), src = el('trophy');
+    if (!svg || !src) return;
+    // the same crystal as on the shelf, drawn big and lit
+    const art = src.cloneNode(true);
+    art.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    ['id', 'tabindex', 'role', 'aria-label', 'data-id'].forEach((k) => art.removeAttribute(k));
+    art.setAttribute('class', 'award on');
+    svg.appendChild(art);
   }
 
   // Everything you can find in the room, Edit the text here.
@@ -1393,19 +1452,14 @@
       `<p class="lead">[A line about learning Japanese: why you started, and what it opened up for you.]</p>
       <figure class="cert-photo"><img src="assets/n4-certificate.jpg" alt="Japanese-Language Proficiency Test certificate, level N4, January 2025" loading="lazy"></figure>
       ${rows([['Japanese-Language Proficiency Test', 'Level N4 · The Japan Foundation & JEES', '2025']])}`) },
-    trophy: { label: 'Kind words',
+    trophy: { label: 'Good Job Award',
       // first click switches the award's RGB light on (the crystal turns); next click opens the panel
       act: () => {
         const aw = el('trophy');
-        if (!aw.classList.contains('on')) { setAward(true); say('Good Job Award, lit up ✿ click again for the kind words'); }
+        if (!aw.classList.contains('on')) { setAward(true); say('Good Job Award, lit up ✿ click again to read about it'); }
         else openPanel(THINGS.trophy.open());
       },
-      open: () => panel('The crystal award', 'Kind <em>words</em>',
-      `<p class="lead">A Good Job Award from my company, for editing our product catalogue. [One sentence on the project and what you are proud of.]</p>
-      ${rows([['Good Job Award', 'For catalogue editing · [Company]', '[Year]']])}
-      <p class="quote">“[A short quote from a teammate or client about working with you.]”</p><p class="mono quote-by">[Name] · [Role, Company]</p>
-      <p class="quote">“[Another one. Specific beats glowing.]”</p><p class="mono quote-by">[Name] · [Role, Company]</p>
-      <div class="panel-actions"><button class="ghost" type="button" data-award-off>Switch the award light off</button></div>`) },
+      open: () => panel('The crystal award', 'Good Job <em>Award</em>', awardPanel()) },
     bouquet: { label: 'A thank-you bouquet', open: () => panel('On the bookshelf', 'A thank-you <em>bouquet</em>', bouquetPanel()) },
     map: { label: "Where I've been", open: () => panel('Pinned to the wall', "Where I've <em>been</em>", placesPanel()) },
     // the phone leads straight to the Contact page
@@ -1664,6 +1718,8 @@
     const btn = e.target.closest('.postcard');
     if (btn) openProject(+btn.dataset.i);
   });
+  const askedProject = +new URLSearchParams(location.search).get('project');
+  if (list && askedProject >= 1 && askedProject <= projects.length) openProject(askedProject - 1);
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog || e.target.closest('[data-close]')) { dialog.close(); return; }
     if (e.target.closest('[data-award-off]')) { setAward(false); dialog.close(); say('Award light off'); return; }
@@ -1788,6 +1844,14 @@
       window.RoomSound.onChange(paint);
       paint();
     }
+  }
+
+  // arriving with ?open=name (e.g. from a project story): open that thing in the room
+  const askedThing = new URLSearchParams(location.search).get('open');
+  if (room && THINGS[askedThing]?.open) {
+    if (askedThing === 'trophy') setAward(true);
+    openPanel(THINGS[askedThing].open());
+    if (askedThing === 'record') startDeck();
   }
 
   /* ---------- 404: knock on the door of room 404 ---------- */

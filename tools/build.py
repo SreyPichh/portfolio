@@ -2,7 +2,7 @@
 """Build the portfolio into dist/, ready to upload to any static host.
 
     python3 tools/build.py            # build once into ./dist
-    python3 tools/build.py --serve    # build, serve on http://localhost:5173 and rebuild on every save
+    python3 tools/build.py --serve    # build, serve on http://127.0.0.1:5173 (or the next free port) and rebuild on every save
     python3 tools/build.py --check    # list the placeholders still waiting for your words
 
 Where things live:
@@ -128,9 +128,11 @@ def load_site():
     return site
 
 
-def build():
+def build(local=False):
     t0 = time.time()
     site = load_site()
+    if local:  # the local server serves the site at its root, whatever basePath the live site uses
+        site['basePath'] = '/'
     mono = site.get('monogram') or site['name'][:2]
     stamp = str(int(t0))
 
@@ -198,7 +200,7 @@ def snapshot():
 def serve(port=5173):
     def safe_build():
         try:
-            build()
+            build(local=True)
         except BuildError as e:
             print('build failed:', e, flush=True)
         except Exception as e:  # keep serving; the next save tries again
@@ -242,8 +244,18 @@ def serve(port=5173):
             pass
 
     socketserver.ThreadingTCPServer.allow_reuse_address = True
-    with socketserver.ThreadingTCPServer(('127.0.0.1', port), Handler) as httpd:
-        print(f'serving http://localhost:{port}  (edits rebuild automatically; Ctrl+C to stop)', flush=True)
+    # if the port is busy (this site already running, or another project's dev server), try the next one
+    for p in range(port, port + 20):
+        try:
+            httpd = socketserver.ThreadingTCPServer(('127.0.0.1', p), Handler)
+            break
+        except OSError:
+            print(f'port {p} is busy, trying {p + 1}', flush=True)
+    else:
+        sys.exit(f'Ports {port} to {port + 19} are all busy. Close another dev server and try again.')
+    with httpd:
+        # 127.0.0.1 rather than "localhost": another project's server can answer "localhost" on the same port
+        print(f'serving http://127.0.0.1:{p}  (edits rebuild automatically; Ctrl+C to stop)', flush=True)
         httpd.serve_forever()
 
 
@@ -284,7 +296,8 @@ def check():
 if __name__ == '__main__':
     try:
         if '--serve' in sys.argv:
-            serve()
+            port = next((int(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--port=')), 5173)
+            serve(port)
         elif '--check' in sys.argv:
             check()
         else:

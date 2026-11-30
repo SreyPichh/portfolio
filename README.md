@@ -10,7 +10,7 @@ assembles the pages into `dist/`, and that folder is what goes online.
 python3 tools/build.py --serve
 ```
 
-Open http://localhost:5173. Every time you save a file, the site rebuilds; refresh to see it.
+Open the address it prints, usually http://127.0.0.1:5173 (if that port is busy it picks the next one). Every time you save a file, the site rebuilds; refresh to see it.
 Press Ctrl+C to stop.
 
 ## Where to change things
@@ -48,22 +48,19 @@ stops and tells you which file and which word.
 
 ## Put it online
 
-Push this folder to a GitHub repository, then connect it to one of these (all have free plans):
+The site is live at **https://sreypichh.github.io/portfolio/** on GitHub Pages.
+Every push to `main` rebuilds and republishes it (`.github/workflows/deploy.yml`); watch it under
+the repository's **Actions** tab. A new version is usually live a minute or two after you push.
 
-- **Netlify**: "Add new site → Import an existing project". `netlify.toml` already sets the
-  build command and folder, so just click Deploy.
-- **Cloudflare Pages**: build command `python3 tools/build.py`, output directory `dist`.
-- **Vercel**: framework "Other", build command `python3 tools/build.py`, output directory `dist`.
+`site.json` has `"basePath": "/portfolio/"` because the site lives in that sub-folder, so the
+"page not found" page can find its styles. The local server (`--serve`) ignores it and always
+serves from `/`.
 
-After the first deploy, each push to `main` publishes the new version. Add your own domain in the
-host's settings, then put that address in `site.json` as `url`.
+**Own domain later:** add it under the repository's Settings → Pages → Custom domain, then set
+`site.json` `url` to it (e.g. `"https://sreypich.com"`) and `basePath` back to `"/"`.
 
-No GitHub? Run `python3 tools/build.py` and drag the `dist/` folder onto
-https://app.netlify.com/drop.
-
-**GitHub Pages** also works but needs a workflow that runs the build. If the site will live at
-`username.github.io/repo-name/`, set `"basePath": "/repo-name/"` in `site.json` so the
-"page not found" page can find its styles.
+**Other hosts:** `netlify.toml` and `_headers` are kept, so Netlify, Cloudflare Pages or Vercel
+also work: build command `python3 tools/build.py`, output directory `dist`, `basePath` `"/"`.
 
 ## What's in the folder
 
@@ -75,6 +72,7 @@ src/static/        styles.css, script.js, assets/, icons, share image (copied as
 tools/build.py     builds dist/ (and --serve for local work)
 tools/gen_room.py  draws the office
 tools/make_images.py  makes the phone icon and share picture
-netlify.toml       deploy settings
+netlify.toml       settings for Netlify, if you ever move there
+.github/workflows/deploy.yml  publishes to GitHub Pages on every push
 dist/              the built site (made by the build, not saved in git)
 ```
