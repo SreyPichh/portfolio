@@ -27,6 +27,7 @@ NAV = ('about', 'work', 'notes', 'contact')
 # social links in site.json, in the order they appear, drawn as little postage stamps
 NETWORKS = [  # key, label, the letters on the stamp (used when there's no logo), stamp colour
     ('linkedin', 'LinkedIn', 'in', '#CFE0F6'), ('instagram', 'Instagram', 'ig', '#F6D3DD'),
+    ('youtube', 'YouTube', 'yt', '#F8D5D2'),
     ('facebook', 'Facebook', 'fb', '#D6DDF5'), ('telegram', 'Telegram', 'tg', '#CFEAF2'),
     ('behance', 'Behance', 'Bē', '#E2DAF5'), ('github', 'GitHub', 'gh', '#E6E2D8'), ('readcv', 'Read.cv', 'cv', '#DCE9CF'),
 ]
@@ -36,6 +37,7 @@ LOGOS = {
     'instagram': '<defs><radialGradient id="igGlow" cx=".3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFD776"/><stop offset=".25" stop-color="#F3A554"/><stop offset=".5" stop-color="#F15C4A"/><stop offset=".75" stop-color="#C22F8E"/><stop offset="1" stop-color="#7B3BC6"/></radialGradient></defs>'
                  '<rect width="24" height="24" rx="6" fill="url(#igGlow)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>',
     'facebook': '<circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.44-3.4H13.4V9.9c0-.98.27-1.65 1.68-1.65h1.8V5.2a24 24 0 0 0-2.6-.13c-2.58 0-4.35 1.58-4.35 4.47V12H7.02v3.4h2.91V24z"/>',
+    'youtube': '<rect y="3.5" width="24" height="17" rx="5" fill="#FF0000"/><path fill="#fff" d="M9.6 8.2v7.6l6.4-3.8z"/>',
     'telegram': '<circle cx="12" cy="12" r="12" fill="#29A9EB"/><path fill="#fff" d="M5.5 11.7l11.2-4.3c.52-.19.97.13.8.92l-1.9 9c-.14.63-.52.79-1.05.49l-2.9-2.14-1.4 1.35c-.15.15-.29.29-.59.29l.21-2.95 5.37-4.85c.23-.21-.05-.32-.36-.12l-6.64 4.18-2.86-.89c-.62-.2-.63-.62.13-.92z"/>',
 }
 
