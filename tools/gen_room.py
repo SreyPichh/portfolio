@@ -15,6 +15,7 @@ EX, EY = 600, 470          # eye point (vanishing point)
 out = []
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from monstera import leaf as _monstera_leaf, KINDS as _MKINDS
+import xmas  # Christmas decorations, shown only in season (see tools/xmas.py)
 def _monstera_defs():
     """One outline, shaded half and vein set per leaf kind: #mleaf-mature, #mshade-mature, #mveins-mature..."""
     out = []
@@ -508,6 +509,7 @@ w('''
           <rect x="598" y="430" width="364" height="8" rx="2" fill="#E6DED0"/>
         </g>''')
 
+w(xmas.snowflakes())
 # curtains: blue-and-cream gingham panels on a dark wooden rod with rings
 cl = 'M570 98 L654 98 C655 220 657 380 660 524 Q648 530 636 524 Q624 530 612 524 Q600 530 588 524 Q577 529 566 524 C567 380 569 220 570 98Z'
 fold = 'M584 112 C585 250 584 400 588 522 M600 112 C601 250 602 400 600 524 M618 112 C619 250 621 400 624 522 M638 112 C639 250 642 400 646 524'
@@ -534,6 +536,7 @@ w(f'''        <g class="c-lg">
           <g fill="#F6EFDF">{''.join(f'<rect x="{x - 4}" y="97" width="8" height="5" rx="1"/>' for x in rings)}</g>
         </g>''')
 
+w(xmas.garland())
 # ------------------------------------------------------------------ wall decor
 w('''
         <!-- Travel map postcard, taped to the wall -->
@@ -1113,6 +1116,7 @@ w(f'''        <g class="c-sm">
         <g id="figs" class="c-sm">{figs}</g>''')
 
 w('</g>')
+w(xmas.tree())
 # ------------------------------------------------------------------ guitar
 GUITAR_BODY = ('M512 612 C536 612 546 630 544 650 C542 664 534 672 534 680 C534 690 554 698 554 722 C554 748 536 766 512 766 '
                'C488 766 470 748 470 722 C470 698 490 690 490 680 C490 672 482 664 480 650 C478 630 488 612 512 612Z')
@@ -1732,6 +1736,7 @@ w('''
         </g>
         <rect class="glare" x="706" y="472" width="188" height="102" rx="3" pointer-events="none"/>''')
 
+w(xmas.glow())
 
 def cyl(id, base, hi, sh, h0=.12, h1=.26, s0=.66):
     return lg(id, S((0, base), (h0, base), (h0, hi), (h1, hi), (h1, base), (s0, base), (s0, sh), (1, sh)), **H)
@@ -1806,6 +1811,7 @@ for i_, d_ in enumerate(defs):
 for k_, d_ in CEL.items():
     if k_ not in known: defs.append(d_)
 
+defs += xmas.DEFS
 defs = [d_.replace('@@MONSTERA@@', _monstera_defs()) for d_ in defs]
 inner = '\n        <defs>\n          ' + '\n          '.join(defs) + '\n        </defs>\n\n        ' + '\n        '.join(out) + '\n      '
 

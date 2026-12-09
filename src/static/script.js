@@ -10,6 +10,19 @@
 (function () {
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Seasons: the room dresses up for Christmas, then goes back to normal ----------
+     The decorations are drawn in tools/xmas.py and stay hidden outside these dates (month, day).
+     Add ?season=christmas to the address to see them any time, or ?season=off to hide them. */
+  const SEASONS = { christmas: { from: [12, 1], to: [1, 6] } };
+  const inSeason = ({ from, to }, d = new Date()) => {
+    const v = (d.getMonth() + 1) * 100 + d.getDate(), a = from[0] * 100 + from[1], b = to[0] * 100 + to[1];
+    return a <= b ? v >= a && v <= b : v >= a || v <= b;  // a season can run over New Year
+  };
+  const askedSeason = new URLSearchParams(location.search).get('season');
+  const season = askedSeason === 'off' ? '' : SEASONS[askedSeason] ? askedSeason
+    : Object.keys(SEASONS).find((k) => inSeason(SEASONS[k])) || '';
+  if (season) root.dataset.season = season;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -1487,6 +1500,11 @@
     clock: { label: 'Change the time of day', act: () => {
       const n = nextPreset(); tweenTo(n); say(`Skipping ahead to ${phaseName(n)} ✿`); } },
     plant: { label: 'Water the plant', act: waterPlant },
+    // only there in December (see SEASONS): a click makes the fairy lights sparkle
+    tree: { label: 'Christmas tree', act: () => {
+      room.classList.remove('sparkle'); void room.getBoundingClientRect(); room.classList.add('sparkle');
+      clearTimeout(THINGS.tree.t); THINGS.tree.t = setTimeout(() => room.classList.remove('sparkle'), 2400);
+      say('Merry Christmas and a happy New Year ✿'); } },
   };
 
   /* the crystal award: a 4-sided glass block that turns on its LED base */
