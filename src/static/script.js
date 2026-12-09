@@ -1490,7 +1490,7 @@
       },
       open: () => panel('On the record player', 'On <em>repeat</em>', deckHTML()) },
     guitar: { label: 'After hours', open: () => panel('Leaning on the wall', 'After <em>hours</em>', hobbiesPanel()) },
-    mug: { label: 'Fuel', open: () => panel('The pink mug', '<em>Fuel</em>', cafePanel()) },
+    mug: { label: 'Fuel', open: () => panel(root.dataset.season === 'christmas' ? 'The Christmas mug' : 'The pink mug', '<em>Fuel</em>', cafePanel()) },
     window: { label: 'A peek outside', open: () => panel('Through the window', 'A peek <em>outside</em>',
       peekPanel()) },
     lamp: { label: 'Switch the lamp', act: () => {

@@ -512,6 +512,7 @@ w('''
         </g>''')
 
 w(xmas.snowflakes())
+w(xmas.sill())
 # curtains: blue-and-cream gingham panels on a dark wooden rod with rings
 cl = 'M570 98 L654 98 C655 220 657 380 660 524 Q648 530 636 524 Q624 530 612 524 Q600 530 588 524 Q577 529 566 524 C567 380 569 220 570 98Z'
 fold = 'M584 112 C585 250 584 400 588 522 M600 112 C601 250 602 400 600 524 M618 112 C619 250 621 400 624 522 M638 112 C639 250 642 400 646 524'
@@ -635,6 +636,7 @@ w('''
           <g id="cal-days"></g>
         </g>''')
 
+w(xmas.stockings())
 w('''
         <!-- Walnut frame with a little doodle, keys hanging below -->
         <g transform="translate(-4 -20)">
@@ -1334,6 +1336,7 @@ def mug():
           <ellipse cx="927" cy="589.2" rx="22" ry="3.4" fill="#B9874F"/>
           <ellipse cx="927" cy="588" rx="22" ry="3.4" fill="#D8AD76"/>
           <g fill="#A97A45" opacity=".5"><circle cx="910" cy="588.4" r=".5"/><circle cx="916" cy="586.6" r=".4"/><circle cx="941" cy="589.2" r=".5"/><circle cx="946" cy="587.4" r=".4"/><circle cx="935" cy="590" r=".4"/></g>
+          <g class="mug-plain">
           <path fill-rule="evenodd" d="M943 556.4 C962.4 556.4 962.4 581.6 943 581.6Z M943 562 C954.8 562 954.8 576 943 576Z" fill="#E79BB1"/>
           <path d="M945 557.8 C957.6 558.6 959.6 570 956 576" stroke="#FBD3DD" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>
           <path d="{body}" fill="url(#gMug)"/>
@@ -1346,6 +1349,7 @@ def mug():
           <ellipse cx="927" cy="553" rx="14.2" ry="2.3" fill="#8F6040"/>
           <ellipse cx="927" cy="553" rx="12.4" ry="1.8" fill="#C08B62"/>
           <path d="{HEART}" transform="translate(927 553.1) scale(1.15 .36)" fill="#F7E8D4"/>
+          </g>{xmas.mug()}
         </g>'''
 
 

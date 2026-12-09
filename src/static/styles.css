@@ -2058,6 +2058,7 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
 /* ---------- Christmas: decorations from tools/xmas.py, shown only while script.js sets data-season ---------- */
 .xmas { display: none; }
 :root[data-season="christmas"] .xmas { display: inline; }
+:root[data-season="christmas"] .mug-plain { display: none; }
 .xmas-glow { opacity: calc(.12 + var(--dark, 0) * .88); mix-blend-mode: screen; transition: opacity .6s ease; }
 .xmas-glow .t1, .xmas-glow .t2, .xmas-glow .t3 { animation: xmas-twinkle 2.8s ease-in-out infinite; }
 .xmas-glow .t2 { animation-delay: -.9s; }
@@ -2067,3 +2068,7 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
 .room.sparkle .xmas-glow { opacity: 1; }
 .room.sparkle .xmas-glow .t1, .room.sparkle .xmas-glow .t2, .room.sparkle .xmas-glow .t3 { animation-duration: .5s; }
 @media (prefers-reduced-motion: reduce) { .xmas-glow .t1, .xmas-glow .t2, .xmas-glow .t3 { animation: none; } }
+/* the taper candles on the windowsill flicker */
+.xmas-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: xmas-flicker 1.7s ease-in-out infinite; }
+@keyframes xmas-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.9, 1.08) rotate(-2deg); } 60% { transform: scale(1.05, .94) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .xmas-flame { animation: none; } }
