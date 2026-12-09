@@ -1256,7 +1256,7 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
 }
 .deck[data-scene="coffee"] { --sky1: #F9DCC4; --sky2: #F8CFD6; --sky3: #FCEBC9; --sun: #FFD79A; --glow: rgba(255, 215, 154, .45); --sun-x: 104px; --sun-y: 104px; --sun-size: 44px; --hill1: #B9D39A; --hill2: #93BD73; --sleeve-em: #C0583E; --label: #F7D2A8; --label-rim: #EDB57A; }
 .deck[data-scene="window"] { --sky1: #A9CDF2; --sky2: #CFE4F8; --sky3: #EEF5FB; --sun: #FFF6D6; --glow: rgba(255, 255, 255, .5); --sun-x: 20px; --sun-y: 56px; --sun-size: 30px; --hill1: #9FD08F; --hill2: #74B46A; --sleeve-em: #2F6DB5; --label: #BFDDF5; --label-rim: #93C2EA; }
-.deck[data-scene="rain"] { --sky1: #9EAABB; --sky2: #BAC4D0; --sky3: #D5DCE3; --sun: transparent; --glow: transparent; --hill1: #8FAE9B; --hill2: #6E927E; --sleeve-em: #3E5A7A; --label: #C7D2DD; --label-rim: #A3B2C2; }
+.deck[data-scene="xmas"] { --sky1: #1F4152; --sky2: #3C6878; --sky3: #8DAFB6; --sun: #FFE7A0; --glow: rgba(255, 231, 160, .3); --sun-x: 30px; --sun-y: 66px; --sun-size: 12px; --hill1: #F4F1EA; --hill2: #DCE5EA; --sleeve-ink: #F6F0E4; --sleeve-em: #F2C46A; --label: #C8463A; --label-rim: #A92E26; }
 .deck[data-scene="golden"] { --sky1: #F6B979; --sky2: #F49A7A; --sky3: #FBD08E; --sun: #FFE08A; --glow: rgba(255, 196, 110, .55); --sun-x: 64px; --sun-y: 112px; --sun-size: 56px; --hill1: #B79A5A; --hill2: #8E7440; --sleeve-em: #A8402A; --label: #F9C27A; --label-rim: #EE9F52; }
 .deck[data-scene="night"] { --sky1: #1D2447; --sky2: #2C3566; --sky3: #4A4F86; --sun: #F4F0DA; --glow: rgba(244, 240, 218, .16); --sun-x: 26px; --sun-y: 64px; --sun-size: 30px; --hill1: #2E3B5C; --hill2: #222C48; --sleeve-ink: #EDEAF7; --sleeve-em: #A9B8FF; --label: #8E9BE0; --label-rim: #6C79C4; }
 .deck[data-scene="monstera"] { --sky1: #D7F0DE; --sky2: #E9F5D8; --sky3: #FBF6D6; --sun: #FFF0A8; --glow: rgba(255, 240, 168, .5); --sun-x: 112px; --sun-y: 58px; --sun-size: 32px; --hill1: #6FB07A; --hill2: #3F8D57; --sleeve-em: #2E7A4C; --label: #B8E2C2; --label-rim: #86C997; }
@@ -1276,7 +1276,7 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
 }
 .sleeve-hill { position: absolute; z-index: 1; left: -20%; right: 10%; bottom: -40%; height: 70%; border-radius: 50%; background: var(--hill1); transition: background-color 1.2s ease; }
 .sleeve-hill.h2 { left: 30%; right: -30%; bottom: -46%; background: var(--hill2); }
-/* scene extras: clouds, rain, stars, a crescent moon and a monstera leaf */
+/* scene extras: clouds, snow, stars, a crescent moon, a monstera leaf and a little fir */
 .sleeve-fx { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .deck[data-scene="window"] .sleeve-fx {
   opacity: 1;
@@ -1285,11 +1285,25 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
     radial-gradient(ellipse 13px 10px at 70% 46%, #fff 96%, transparent),
     radial-gradient(ellipse 16px 6px at 30% 66%, rgba(255, 255, 255, .85) 96%, transparent);
 }
-.deck[data-scene="rain"] .sleeve-fx {
-  opacity: .55; background: repeating-linear-gradient(105deg, transparent 0 9px, rgba(255, 255, 255, .8) 9px 10px, transparent 10px 17px);
-  background-size: 100% 26px; animation: sleeve-rain 1.6s linear infinite;
+.deck[data-scene="xmas"] .sleeve-fx {
+  opacity: .9;
+  background:
+    radial-gradient(circle at 20% 30%, #fff 1.3px, transparent 2px), radial-gradient(circle at 70% 60%, #fff 1px, transparent 1.7px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, .8) 1.2px, transparent 1.9px), radial-gradient(circle at 90% 15%, rgba(255, 255, 255, .7) 1px, transparent 1.6px);
+  background-size: 46px 46px, 38px 38px, 52px 52px, 34px 34px;
+  animation: sleeve-snow 7s linear infinite;
 }
-@keyframes sleeve-rain { to { background-position: -7px 26px; } }
+@keyframes sleeve-snow { to { background-position: 10px 46px, -8px 38px, 6px 52px, -4px 34px; } }
+.sleeve-fir {
+  position: absolute; z-index: 2; left: 22px; bottom: 16px; width: 40px; height: 56px; opacity: 0; transform: translateY(10px);
+  clip-path: polygon(50% 0, 72% 34%, 62% 34%, 84% 64%, 72% 64%, 96% 92%, 56% 92%, 56% 100%, 44% 100%, 44% 92%, 4% 92%, 28% 64%, 16% 64%, 38% 34%, 28% 34%);
+  background:
+    radial-gradient(circle at 40% 44%, #C8463A 2px, transparent 2.6px), radial-gradient(circle at 62% 70%, #F2C46A 2px, transparent 2.6px),
+    radial-gradient(circle at 34% 80%, #F6F0E4 1.8px, transparent 2.4px), radial-gradient(circle at 54% 26%, #F2C46A 1.6px, transparent 2.2px),
+    linear-gradient(90deg, #4E8A55 50%, #356B41 50%);
+  transition: opacity 1.2s ease, transform 1.2s var(--ease);
+}
+.deck[data-scene="xmas"] .sleeve-fir { opacity: 1; transform: none; }
 .deck[data-scene="night"] .sleeve-fx {
   opacity: 1;
   background:
@@ -1380,6 +1394,7 @@ button.row:hover b, button.row:focus-visible b { color: var(--accent); }
   .sleeve-title { font-size: 24px; }
   .sleeve { --k: .79; }
   .sleeve-leaf { width: 43px; height: 48px; left: 6px; bottom: 14px; }
+  .sleeve-fir { width: 32px; height: 44px; left: 16px; bottom: 12px; }
   .np { padding-left: 0; width: 100%; }
   .sides { grid-template-columns: 1fr; }
 }

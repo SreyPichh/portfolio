@@ -493,7 +493,7 @@
      The six tracks are the room's own tunes, made live in the browser by sound.js:
      track 1 plays the first tune there, track 2 the second, and so on.
      len is how long the record plays a track before moving on (m:ss).
-     scene picks the sleeve art while it plays (coffee, window, rain, golden, night, monstera).
+     scene picks the sleeve art while it plays (coffee, window, xmas, golden, night, monstera).
      Add a Spotify, YouTube or Apple Music link as "playlist" in site.json for a "My playlist" tab. */
   const PLAYLIST = {
     title: 'Desk sessions', volume: 'Vol. 01',
@@ -501,7 +501,7 @@
       { name: 'Side A', tracks: [
         { title: 'Morning coffee', artist: 'Room radio', len: '3:42', mood: 'Warm', note: 'The first cup, the inbox, and the sun coming in sideways.', scene: 'coffee' },
         { title: 'Window seat', artist: 'Room radio', len: '4:05', mood: 'Breezy', note: 'For watching the clouds drift past between tasks.', scene: 'window' },
-        { title: 'Rain on the sill', artist: 'Room radio', len: '2:58', mood: 'Mellow', note: 'Slow and soft, like an afternoon shower.', scene: 'rain' },
+        { title: 'Deck the desk', artist: 'Room radio', len: '3:22', mood: 'Festive', note: 'Deck the Halls on a music box, with sleigh bells and the tree lit up.', scene: 'xmas' },
       ] },
       { name: 'Side B', tracks: [
         { title: 'Golden hour', artist: 'Room radio', len: '5:11', mood: 'Dreamy', note: 'When the light turns orange and the day winds down.', scene: 'golden' },
@@ -577,7 +577,7 @@
           <div class="sleeve-art">
             <span class="mono sleeve-vol">${PLAYLIST.volume}</span>
             <b class="sleeve-title">${PLAYLIST.title.replace(/ (\S+)$/, ' <em>$1</em>')}</b>
-            <span class="sleeve-fx"></span><span class="sleeve-sun"></span><span class="sleeve-leaf"></span><span class="sleeve-hill"></span><span class="sleeve-hill h2"></span>
+            <span class="sleeve-fx"></span><span class="sleeve-sun"></span><span class="sleeve-leaf"></span><span class="sleeve-fir"></span><span class="sleeve-hill"></span><span class="sleeve-hill h2"></span>
           </div>
         </div>
         <div class="np" aria-live="polite">
@@ -1587,7 +1587,14 @@
   // on phones the room is wider than the screen: start in the middle, swipe to look around
   const pan = document.getElementById('room-pan');
   let panW = 0;
+  // while the Christmas tree is up it stands near the room's left edge, so phones get a little more
+  // room to pan that way (wide screens already show it)
+  const fitRoom = () => {
+    if (!pan || !room || root.dataset.season !== 'christmas') return;
+    room.setAttribute('viewBox', pan.scrollWidth > pan.clientWidth + 1 ? '-90 -100 1290 1000' : '0 -100 1200 1000');
+  };
   const centerPan = () => {
+    fitRoom();
     if (!pan || pan.clientWidth === panW) return;
     panW = pan.clientWidth;
     pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;

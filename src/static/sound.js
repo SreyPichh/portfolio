@@ -2,8 +2,9 @@
    Sound for the home office, made live with the Web Audio API
    (no audio files, nothing to license):
    - six soft lo-fi tunes for the record player, one per track, each
-     with its own instruments and beat (electric piano, guitar, pads
-     and rain, a whistle, a muted synth, kalimba) and vinyl crackle
+     with its own instruments and beat (electric piano, guitar, a
+     music-box carol with sleigh bells, a whistle, a muted synth,
+     kalimba) and vinyl crackle
    - ambience outside the window: birdsong by day, crickets at night
    Browsers only allow sound after a click or key press, so nothing
    plays until the visitor turns sound on or drops the needle.
@@ -31,8 +32,10 @@
     { style: 'coffee', root: 53, bpm: 72, swing: .18, cut: 1500, room: .32, seed: 11, prog: [[2, 'm9'], [7, 'dom9'], [0, 'maj9'], [9, 'm7']] },
     // 2 Window seat: a fingerpicked guitar, a bossa rim pattern and a breathy flute
     { style: 'window', root: 50, bpm: 84, swing: .06, cut: 2300, room: .3, seed: 23, prog: [[0, 'maj7'], [9, 'm9'], [5, 'maj9'], [4, 'm7']] },
-    // 3 Rain on the sill: very slow, soft swelling pads, a few gentle bell notes, quiet rain, no drums
-    { style: 'rain', root: 48, bpm: 50, swing: .06, cut: 1000, room: .58, seed: 37, prog: [[9, 'm9'], [5, 'maj7'], [0, 'maj9'], [7, 'dom9']] },
+    // 3 Deck the desk: the old carol Deck the Halls on a music box, sleigh bells, soft keys and a brushed beat
+    { style: 'xmas', root: 53, bpm: 76, swing: .1, cut: 2100, room: .42, seed: 37,
+      prog: [[0, 'maj7'], [9, 'm7'], [2, 'm9'], [0, 'maj9'], [0, 'maj7'], [9, 'm7'], [2, 'm9'], [0, 'maj9'],
+             [7, 'dom9'], [0, 'maj9'], [2, 'dom9'], [7, 'maj7'], [0, 'maj7'], [9, 'm7'], [5, 'maj7'], [0, 'maj9']] },
     // 4 Golden hour: slow half-time beat, warm pads and a long gliding whistle
     { style: 'golden', root: 51, bpm: 58, swing: .15, cut: 1700, room: .6, seed: 41, prog: [[0, 'maj9'], [5, 'maj7'], [3, 'm11'], [7, 'm7']] },
     // 5 Late-night commit: minor key, busy bass, tight drums, a muted synth and keyboard clicks
@@ -41,8 +44,19 @@
     { style: 'monstera', root: 55, bpm: 94, swing: .1, cut: 2500, room: .28, seed: 67, prog: [[5, 'maj9'], [4, 'm7'], [2, 'm9'], [0, 'maj7']] },
   ];
   const PENTA = [0, 2, 4, 7, 9], MINOR = [0, 3, 5, 7, 10];
+  // Deck the Halls (traditional, public domain), one note per entry: [start, pitch, length], counted in
+  // eighth notes across the 16 bars, pitch in semitones above the key note (B below it is -1)
+  const PHRASE = [[0, 7, 3], [3, 5, 1], [4, 4, 2], [6, 2, 2], [8, 0, 2], [10, 2, 2], [12, 4, 2], [14, 0, 2],
+    [16, 2, 1], [17, 4, 1], [18, 5, 1], [19, 2, 1], [20, 4, 3], [23, 2, 1], [24, 0, 2], [26, -1, 2], [28, 0, 4]];
+  const CAROL = new Map([
+    ...PHRASE, ...PHRASE.map(([at, p, len]) => [at + 32, p, len]),
+    [64, 2, 3], [67, 4, 1], [68, 5, 2], [70, 2, 2], [72, 4, 3], [75, 5, 1], [76, 7, 2], [78, 2, 2],
+    [80, 4, 1], [81, 6, 1], [82, 7, 2], [84, 9, 1], [85, 11, 1], [86, 12, 2], [88, 11, 2], [90, 9, 2], [92, 7, 4],
+    [96, 7, 3], [99, 5, 1], [100, 4, 2], [102, 2, 2], [104, 0, 2], [106, 2, 2], [108, 4, 2], [110, 0, 2],
+    [112, 9, 1], [113, 9, 1], [114, 9, 1], [115, 9, 1], [116, 7, 3], [119, 5, 1], [120, 4, 2], [122, 2, 2], [124, 0, 4],
+  ].map(([at, p, len]) => [at, [p, len]]));
 
-  let ctx = null, master, music, amb, lofi, wet, noise, crackle, crackleGain, flutter, meter, rain = null;
+  let ctx = null, master, music, amb, lofi, wet, noise, crackle, crackleGain, flutter, meter;
   let enabled = false, wantsMusic = false, song = SONGS[0], songIndex = 0;
   let step = 0, nextTime = 0, timer = null, rand = rng(1);
   let daytime = 0.35, birdTimer = null, cricketTimer = null;
@@ -255,21 +269,16 @@
     const g = ctx.createGain(); strike(g, t, vol, .09);
     o.connect(g).connect(master); o.start(t); o.stop(t + .12);
   }
-  function startRain() {  // steady soft rain against the window
-    if (rain) return;
-    const src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
-    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 650;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
-    const g = ctx.createGain(); g.gain.value = 0;
-    src.connect(hp).connect(lp).connect(g).connect(master); src.start();
-    g.gain.setTargetAtTime(.026, ctx.currentTime, 1.5);
-    rain = { src, g };
-  }
-  function stopRain() {
-    if (!rain) return;
-    const r = rain; rain = null;
-    r.g.gain.setTargetAtTime(0, ctx.currentTime, .3);
-    r.src.stop(ctx.currentTime + 1.5);
+  function jingle(t, vol) {  // a shake of sleigh bells: bright noise and a few metallic pings
+    const s2 = ctx.createBufferSource(); s2.buffer = noise;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 8200; f.Q.value = 1.2;
+    const g = ctx.createGain(); strike(g, t, vol, .12, .004);
+    s2.connect(f).connect(g).connect(master); s2.start(t, Math.random()); s2.stop(t + .15);
+    [5300, 6650, 7900].forEach((hz, k) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = hz * (1 + (Math.random() - .5) * .02);
+      const og = ctx.createGain(); strike(og, t + k * .008, vol * .22, .09, .002);
+      o.connect(og).connect(master); o.start(t); o.stop(t + .14);
+    });
   }
 
   /* ---------- The beat: eighth-note steps, swung, scheduled a little ahead ---------- */
@@ -305,11 +314,21 @@
         break;
       }
 
-      case 'rain':  // slow pads swelling under quiet rain, a few round bell notes, no drums at all
-        if (pos === 0) { pad(chord, t, beat * 3.95, .85); bass(low, t, beat * 3.4); }
-        if ((pos === 2 || pos === 6) && rand() < .4) softBell(song.root + 24 + PENTA[Math.floor(rand() * PENTA.length)], t, .8);
-        if (rand() < .04) drop(t + rand() * beat / 2, .008);
+      case 'xmas': {  // the carol on a music box over soft keys, sleigh bells and a brushed beat
+        const note = CAROL.get(s % (8 * song.prog.length));
+        if (note) {
+          const [p, len] = note, m = song.root + 24 + p;
+          musicBox(m, t, len >= 3 ? 1 : .85);
+          if (len >= 3) softBell(m + 12, t, .3);  // a little shimmer on the long notes
+        }
+        if (pos === 0) { keys(chord, t, beat * 3.6, .5); pad(chord, t, beat * 3.9, .4); }
+        if (pos === 0 || pos === 4) bass(low + (pos === 4 ? 7 : 0), t, beat * 1.4);
+        if (pos === 0 || pos === 4) kick(t);
+        if (pos === 2 || pos === 6) hiss(t + .01, 'bandpass', 2400, .4, .03, .22);
+        jingle(t, pos % 2 ? .007 : .012);
+        if (pos === 6) { jingle(t + half * .5, .006); jingle(t + half, .008); }
         break;
+      }
 
       case 'golden':  // slow half-time, pad and soft keys together, a long whistle
         if (pos === 0) { pad(chord, t, beat * 3.9, .8); keys(chord, t + .04, beat * 3, .55); bass(low, t, beat * 2.6); }
@@ -367,7 +386,6 @@
     music.gain.setTargetAtTime(1, ctx.currentTime, .25);
     lofi.frequency.setTargetAtTime(song.cut, ctx.currentTime, .1);  // each tune has its own warmth and room
     wet.gain.setTargetAtTime(song.room, ctx.currentTime, .1);
-    if (song.style === 'rain') startRain(); else stopRain();
     crackleGain.gain.setTargetAtTime(.16, ctx.currentTime, .3);
     timer = setInterval(scheduler, 25);
     scheduler();
@@ -376,7 +394,6 @@
   function stopMusic() {
     if (!ctx) return;
     clearInterval(timer); timer = null;
-    stopRain();
     music.gain.setTargetAtTime(0, ctx.currentTime, .12);
     crackleGain.gain.setTargetAtTime(0, ctx.currentTime, .2);
   }

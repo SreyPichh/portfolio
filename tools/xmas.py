@@ -272,10 +272,10 @@ def _box(x0, x1, y1, h, body, side, top, pattern='', ribbon=RED, twine=False, bo
     return ''.join(o)
 
 
-# the tree is drawn around x=52 on the floor line y=818, then moved and grown to fit between the
-# room's left edge (what a phone shows when panned all the way) and the bookshelf; it stands
-# about as tall as the monstera
-PLACE = (92, 1.1, 818)
+# the tree is drawn around x=52 on the floor line y=818, then moved and grown: it stands about as
+# tall as the monstera, left of the floor lamp and clear of the bookshelf (on phones, script.js
+# lets the room pan a little further left while it's up, so all of it shows)
+PLACE = (30, 1.1, 818)
 def _place(x, y):
     return (PLACE[0] + (x - 52) * PLACE[1], PLACE[2] + (y - PLACE[2]) * PLACE[1])
 
