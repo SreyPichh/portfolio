@@ -272,6 +272,87 @@ def _box(x0, x1, y1, h, body, side, top, pattern='', ribbon=RED, twine=False, bo
     return ''.join(o)
 
 
+def _charm(kind):
+    """a little tufted motif sitting on the rug's white scalloped line, drawn upright around 0,0"""
+    if kind == 'apple':
+        return ('<circle cx="-2.6" r="4.4" fill="#F3E7CF"/><circle cx="2.6" r="4.4" fill="#F3E7CF"/>'
+                '<ellipse cy="-.4" rx="3" ry="3.2" fill="#E5D2B0"/><circle cx="-1" cy="-.6" r=".8" fill="#7A3A22"/><circle cx="1" cy="-.6" r=".8" fill="#7A3A22"/>'
+                '<path d="M0 -4.4 l1 -2.6" stroke="#6B4A2A" stroke-width="1"/><path d="M1 -6 q3 -2 4 1 q-3 1 -4 -1Z" fill="#5C8A45"/>')
+    if kind == 'mitten':
+        return ('<path d="M-4 5 V-2 Q-4 -6 0 -6 Q4 -6 4 -2 V1 L6 -1 Q8 0 6 3 L4 5Z" fill="#7FA35A"/>'
+                '<rect x="-4.6" y="4" width="9.2" height="3" rx="1.2" fill="#F3E7CF"/><path d="M-2 -2 h4" stroke="#F3E7CF" stroke-width=".9"/>')
+    if kind == 'bell':
+        return ('<path d="M-5 4 Q-5 -5 0 -5 Q5 -5 5 4 Z" fill="#E9C94E"/><rect x="-6" y="3.4" width="12" height="2" rx="1" fill="#D2AE38"/>'
+                '<circle cy="6.2" r="1.4" fill="#C79A2E"/><path d="M-1 -5 c-4 -4 -7 0 -4 1 M1 -5 c4 -4 7 0 4 1" stroke="#5C8A45" stroke-width="1.6" fill="none"/>')
+    if kind == 'ginger':
+        return ('<path d="M0 -6 L5.6 4.6 H-5.6Z" fill="#C98A4E"/><path d="M-3.6 2 h7.2 M-2 -1.6 h4" stroke="#F3E7CF" stroke-width=".9" stroke-dasharray="1 .9"/>'
+                '<circle cx="-1.6" cy=".4" r=".7" fill="#C8463A"/><circle cx="1.8" cy="-.4" r=".7" fill="#5C8A45"/>')
+    if kind == 'snowman':
+        return ('<circle cy="2" r="4.6" fill="#FBF6EC"/><circle cy="-4" r="3.2" fill="#FBF6EC"/>'
+                '<path d="M-3.4 -6.2 h6.8 v-1.6 h-6.8Z" fill="#C8463A"/><circle cx="-1" cy="-4.2" r=".5" fill="#3A2A22"/><circle cx="1" cy="-4.2" r=".5" fill="#3A2A22"/>'
+                '<path d="M-3 -1.4 h6" stroke="#C8463A" stroke-width="1.2"/>')
+    # a little red cup with a cream rim, for cocoa
+    return ('<path d="M-4.6 -3 H4.6 L3.6 5 H-3.6Z" fill="#D8423A"/><rect x="-5" y="-4.4" width="10" height="2" rx="1" fill="#F3E7CF"/>'
+            '<path d="M4.4 -1.4 q3 0 2.4 2.6 q-.6 2 -3 1.4" stroke="#F3E7CF" stroke-width="1.1" fill="none"/>')
+
+
+def _snowflake(s=1.0):
+    arms = ' '.join(f'M0 0 L{_f(math.cos(math.radians(a)) * 4 * s)} {_f(math.sin(math.radians(a)) * 4 * s)}' for a in range(0, 360, 60))
+    return f'<path d="{arms}" stroke="#FBF6EC" stroke-width="{_f(.9 * s)}" stroke-linecap="round"/>'
+
+
+def rug():
+    """a round red Christmas rug under the tree: a red tartan middle inside a white scalloped
+    line dotted with little tufted charms, and snowflakes around the edge. It's drawn as a flat
+    circle, then squashed into the floor's perspective."""
+    rnd = random.Random(12)
+    cx, cy, R, ry = _place(54, 826)[0], 833, 146, 32
+    k = ry / R
+    up = 1 / k * .6                                     # charms and flakes get un-squashed a bit, so they still read
+    scal = lambda r0, a, n=180: 'M' + ' L'.join(
+        f'{_f(math.cos(t) * (r0 + a * math.cos(8 * t)))} {_f(math.sin(t) * (r0 + a * math.cos(8 * t)))}'
+        for t in (i * 2 * math.pi / n for i in range(n))) + 'Z'
+    edge = scal(100, 8)
+    o = [f'<ellipse cx="{_f(cx + 4)}" cy="{_f(cy + 6)}" rx="{R + 8}" ry="{ry + 4}" fill="#4E3320" opacity=".2" filter="url(#soft)"/>',
+         f'<ellipse cx="{_f(cx)}" cy="{_f(cy + 3)}" rx="{R}" ry="{ry}" fill="#7E1A1C"/>',
+         f'<g transform="translate({_f(cx)} {cy}) scale(1 {_f(k)})">',
+         f'<circle r="{R}" fill="#C42A2C"/><circle r="{R - 2}" fill="none" stroke="#A92023" stroke-width="3"/>',
+         f'<clipPath id="xRugIn"><path d="{edge}"/></clipPath>',
+         '<g clip-path="url(#xRugIn)">', f'<rect x="-{R}" y="-{R}" width="{2 * R}" height="{2 * R}" fill="#AE2027"/>']
+    # tartan: darker red bands both ways (they darken where they cross), then thin green and brown lines
+    for v in range(-R, R, 30):
+        o.append(f'<rect x="{v}" y="-{R}" width="13" height="{2 * R}" fill="#6E1016" opacity=".38"/>'
+                 f'<rect x="-{R}" y="{v}" width="{2 * R}" height="13" fill="#6E1016" opacity=".38"/>')
+    lines = ' '.join(f'M{v + 20} -{R} V{R} M-{R} {v + 20} H{R}' for v in range(-R, R, 30))
+    brown = ' '.join(f'M{v + 6.5} -{R} V{R} M-{R} {v + 6.5} H{R}' for v in range(-R, R, 30))
+    o.append(f'<path d="{lines}" stroke="#4F6A3A" stroke-width="2.2" opacity=".9"/><path d="{brown}" stroke="#7A3A22" stroke-width="1" opacity=".55"/>')
+    for _ in range(34):                                  # falling-snow dots
+        a, r = rnd.uniform(0, 2 * math.pi), 92 * math.sqrt(rnd.random())
+        o.append(f'<circle cx="{_f(math.cos(a) * r)}" cy="{_f(math.sin(a) * r)}" r="1.6" fill="#FBF6EC"/>')
+    o.append('</g>')
+    o.append(f'<path d="{edge}" fill="none" stroke="#FBF6EC" stroke-width="9" stroke-linejoin="round"/>')
+    # tufted pile: a fine speckle of lighter and darker loops over the whole rug
+    for _ in range(260):
+        a, r = rnd.uniform(0, 2 * math.pi), (R - 3) * math.sqrt(rnd.random())
+        o.append(f'<circle cx="{_f(math.cos(a) * r)}" cy="{_f(math.sin(a) * r)}" r="1.3" fill="{rnd.choice(("#E0454A", "#7E1418"))}" opacity=".35"/>')
+    o.append('</g>')
+    # snowflakes around the red band, and the charms on the scalloped line's outer bumps
+    def at(r, t):
+        return cx + math.cos(t) * r, cy + math.sin(t) * r * k
+    for i in range(16):
+        t = (i + .5) * 2 * math.pi / 16
+        x, y = at(124, t)
+        o.append(f'<g transform="translate({_f(x)} {_f(y)}) scale(1 {_f(k * up)})">{_snowflake(1.1)}</g>')
+    kinds = ['ginger', 'bell', 'mitten', 'apple', 'cup', 'snowman', 'apple', 'cup']
+    for i, kind in enumerate(kinds):
+        t = i * 2 * math.pi / 8 + math.pi / 2
+        x, y = at(108, t)
+        o.append(f'<g transform="translate({_f(x)} {_f(y)}) scale(1.5 {_f(1.5 * k * up)})">{_charm(kind)}</g>')
+    o.append(f'<ellipse cx="{_f(cx + 34)}" cy="{_f(cy - 5)}" rx="{_f(R * .55)}" ry="{_f(ry * .4)}" fill="#FFE9D6" opacity=".12" filter="url(#soft)"/>')
+    return ('\n        <!-- Christmas: a round red tartan rug under the tree -->\n'
+            f'        <g class="xmas" pointer-events="none">{"".join(o)}</g>')
+
+
 # the tree is drawn around x=52 on the floor line y=818, then moved and grown: it stands about as
 # tall as the monstera, left of the floor lamp and clear of the bookshelf (on phones, script.js
 # lets the room pan a little further left while it's up, so all of it shows)

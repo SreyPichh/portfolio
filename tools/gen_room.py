@@ -377,6 +377,8 @@ parts.append(f'<path d="M{bx0:.1f} {by0:.1f} L{bx1:.1f} {by1:.1f}" stroke="#FBF6
 w('        <!-- rug: faded vintage Persian-style, ivory ground, rose & slate florals -->\n        <g class="rug">' + ''.join(parts) + '</g>')
 
 
+w(xmas.rug())
+
 w('''        <!-- contact shadows on the floor -->
         <g pointer-events="none" fill="#4E3320">
           <path d="M136 798 H474 L490 773 H500 L484 808 H140Z" opacity=".3" filter="url(#edge1)"/>
