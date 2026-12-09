@@ -1055,7 +1055,7 @@ w('''
 # --- row 3 right: books + photo frame
 s = ''.join(book(x, 630, wd, h, c) for x, wd, h, c in [(318, 15, 74, '#A3CB8B'), (334, 13, 82, '#F4EEE2'), (348, 17, 70, '#8BA6E2'), (366, 12, 78, '#E58C8C'), (379, 15, 66, '#BEB2F0')])
 w(f'''        <g class="c-sm">{s}</g>
-        <!-- a rounded walnut frame with a cream mat, holding a line-art portrait of Sreypich -->
+        <!-- a rounded walnut frame with a cream mat, holding the same portrait as the About page polaroid -->
         <g class="c-sm" transform="rotate(-3 422 630)">
           <rect x="397.6" y="569.6" width="52" height="61" rx="9" fill="#000" opacity=".14"/>
           <rect x="396" y="568" width="52" height="61" rx="9" fill="url(#gWalnut)"/>
@@ -1063,8 +1063,11 @@ w(f'''        <g class="c-sm">{s}</g>
           <rect x="400.6" y="572.6" width="42.8" height="51.8" rx="5.4" fill="#5E3519" opacity=".45"/>
           <rect x="401.4" y="573.4" width="41.2" height="50.2" rx="5" fill="#F4EEDF"/>
           <rect x="409.4" y="583.4" width="25.2" height="31.4" fill="#E3DACA"/>
-          <rect x="410.2" y="584.2" width="23.6" height="29.8" fill="#FFFFFF"/>
-          <image href="assets/me-lineart.svg" x="410.2" y="584.2" width="23.6" height="29.8" preserveAspectRatio="xMidYMid slice"/>
+          <clipPath id="shelfPhoto"><rect x="410.2" y="584.2" width="23.6" height="29.8"/></clipPath>
+          <rect x="410.2" y="584.2" width="23.6" height="29.8" fill="url(#gAboutPaper)"/>
+          <radialGradient id="gAboutSun"><stop offset="0" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset=".6" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
+          <ellipse cx="417.3" cy="584.2" rx="28.3" ry="20.9" fill="url(#gAboutSun)" clip-path="url(#shelfPhoto)"/>
+          <image href="assets/portrait.png" x="413.57" y="586" width="16.86" height="28.6" clip-path="url(#shelfPhoto)" style="mix-blend-mode:multiply"/>
           <path d="M401.4 578 Q401.4 573.4 406 573.4 H438" stroke="#FFFFFF" stroke-width=".8" fill="none" opacity=".7"/>
         </g>''')
 # --- row 4 (bottom): books on the left, a little glow-in-the-dark figure collection on the right
@@ -1790,6 +1793,7 @@ for d_ in [
     lg('gShadeLitGlass', S((0, '#E9DCC4'), (.5, '#F7EBD2'), (1, '#E2CFAE')), **V), lg('gShadeLitFabric', S((0, '#C7CFDC'), (.55, '#E5DDD0'), (1, '#FFEFCF')), **V),
     lg('gSea', S((0, '#C8DCEB'), (1, '#AFCBE2')), **V),
     lg('gPortraitBg', S((0, '#FBE9E4'), (1, '#E9EEF8')), **V),
+    lg('gAboutPaper', S((0, '#E6EEF9'), (1, '#F6E3EA')), **V),  # the About page polaroid's paper
     lg('gRedDome', S((0, '#C93A2E'), (.3, '#EE5A4C'), (.7, '#CF3A2E'), (1, '#A3271F')), **H), lg('gRedBase', S((0, '#B32E24'), (.35, '#E24E40'), (.7, '#BE3328'), (1, '#8E211B')), **H),
     cyl('gChrome', '#BFC4CB', '#FFFFFF', '#868C95', .2, .4, .72),
     split('gLeaf', '#6DB34F', '#3F8A3A'), split('gLeafB', '#88C962', '#4E9A43'), split('gLeafC', '#5AA145', '#2E7133'),
