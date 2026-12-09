@@ -3,9 +3,11 @@
 
     python3 tools/build.py --serve      # in one terminal (the share image is a photo of the home page)
     python3 tools/make_images.py        # in another
+    python3 tools/make_images.py --icons   # only the two icons (needs no server)
 
 Writes into src/static/ (then rebuild, or let --serve pick it up):
-    apple-touch-icon.png   180 x 180, from favicon.svg (the icon phones use for bookmarks)
+    favicon.png            64 x 64, the browser-tab icon: the face from assets/portrait.png
+    apple-touch-icon.png   180 x 180, the same portrait (the icon phones use for bookmarks)
     og-image.png           1200 x 630, a picture of the home page (the preview when the link is shared)
     assets/desk-photo.jpg  900 x 900, a close-up of the office desk for the polaroid on the Notes page
 
@@ -24,28 +26,44 @@ CANDIDATES = [
 ]
 chrome = next((c for c in CANDIDATES if c and os.path.exists(c)), None)
 if not chrome:
-    sys.exit('Google Chrome was not found. Install it, or make the two images by hand (sizes are listed above).')
+    sys.exit('Google Chrome was not found. Install it, or make the images by hand (sizes are listed above).')
 
 
-def shoot(target, out, w, h, wait_ms=4000):
+def shoot(target, out, w, h, wait_ms=4000, transparent=False):
     with tempfile.TemporaryDirectory() as profile:
         subprocess.run([
             chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
             '--no-first-run', '--no-default-browser-check', f'--user-data-dir={profile}',
             f'--window-size={w},{h}', f'--virtual-time-budget={wait_ms}', '--force-device-scale-factor=1',
             f'--screenshot={out}', target,
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
+        ] + (['--default-background-color=00000000'] if transparent else []), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
     print('wrote', os.path.relpath(out, ROOT))
 
 
-# 1) the touch icon: the favicon drawn at 180 px on its cream tile
-with tempfile.TemporaryDirectory() as tmp:
-    page = os.path.join(tmp, 'icon.html')
-    svg = open(os.path.join(STATIC, 'favicon.svg'), encoding='utf-8').read()
-    svg = svg.replace('<svg ', '<svg width="180" height="180" ', 1).replace('rx="14"', 'rx="0"', 1)
-    with open(page, 'w', encoding='utf-8') as f:
-        f.write(f'<!doctype html><html><body style="margin:0;background:#FAF7F0">{svg}</body></html>')
-    shoot('file://' + page, os.path.join(STATIC, 'apple-touch-icon.png'), 180, 180, 500)
+# 1) the icons: the face from the About page portrait, on the polaroid's soft paper
+PORTRAIT = os.path.join(STATIC, 'assets', 'portrait.png')
+PAPER = ('radial-gradient(120% 70% at 30% 0%, rgba(255,246,218,.9), transparent 60%),'
+         'linear-gradient(180deg, #E6EEF9 0%, #F6E3EA 100%)')
+
+
+def icon(out, size, crop, radius=0):
+    """Cut the square crop = (left, top, side) out of portrait.png (257 x 436) and draw it at size x size."""
+    x, y, side = crop
+    k = size / side
+    page_html = f'''<!doctype html><html><body style="margin:0;background:transparent">
+<div style="width:{size}px;height:{size}px;border-radius:{radius}px;overflow:hidden;position:relative;background:{PAPER}">
+<img src="file://{PORTRAIT}" style="position:absolute;left:{-x * k}px;top:{-y * k}px;width:{257 * k}px;mix-blend-mode:multiply"></div></body></html>'''
+    with tempfile.TemporaryDirectory() as tmp:
+        page = os.path.join(tmp, 'icon.html')
+        open(page, 'w', encoding='utf-8').write(page_html)
+        shoot('file://' + page, out, size, size, 500, transparent=True)
+
+
+icon(os.path.join(STATIC, 'apple-touch-icon.png'), 180, (10, 2, 236))          # head and shoulders; phones round the corners
+icon(os.path.join(STATIC, 'favicon.png'), 64, (36, 14, 186), radius=14)        # a closer crop of the face for the browser tab
+
+if '--icons' in sys.argv:
+    sys.exit()
 
 # 2) the "photo" of the desk for the polaroid on the Notes page: a close-up of the office drawing
 def desk_photo(base_url, out, box=(548, 360, 440, 440), size=900):
