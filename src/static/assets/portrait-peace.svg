@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 440">
+  <!-- Sreypich, drawn in the same black line art as portrait.png, in a second pose:
+       head tilted, eyes smiling shut, a peace sign by the cheek. White "paper" so it can be multiplied onto a coloured mat. -->
+  <rect width="260" height="440" fill="#FFFFFF"/>
+  <g stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head, hair and face, tilted a little -->
+    <!-- long wavy hair, behind everything, as in portrait.png: a centre-parted crown that follows the tilt,
+         then lengths that hang straight down in two waves and curl in at the ends -->
+    <path fill="#111" d="M117.6 44.9 C126.7 25.9 151.9 17.2 175.1 26.8 C198.4 38.4 211.5 67.2 214.4 95.1 C216.7 116.9 234.1 129.2 237.0 157.0 C240.0 194.0 228.0 208.0 230.0 232.0 C232.0 256.0 254.0 270.0 252.0 304.0 C250.0 336.0 232.0 354.0 212.0 352.0 C198.0 351.0 192.0 340.0 198.0 332.0 L70 336 C76.0 344.0 70.0 355.0 56.0 356.0 C34.0 358.0 16.0 342.0 14.0 310.0 C12.0 276.0 34.0 262.0 36.0 236.0 C38.0 210.0 22.0 196.0 24.2 179.4 C21.3 151.6 35.7 136.0 33.4 114.1 C30.5 86.2 37.3 55.4 57.7 39.1 C78.3 24.9 104.8 28.2 117.6 44.9Z"/>
+    <!-- neck and shoulders, in a tank top with square straps -->
+    <path fill="#FFFFFF" stroke="none" d="M117 186 L114 244 L156 244 L153 186Z"/>
+    <path fill="none" d="M117 194 L115 240 M153 194 L155 240"/>
+    <path fill="#FFFFFF" d="M115 238 C88 242 56 248 46 278 C38 304 36 364 34 446 L236 446 C234 364 232 304 224 278 C214 248 182 242 155 238"/>
+    <path fill="none" d="M80 252 L84 318 M190 252 L186 318 M84 318 C112 328 158 328 186 318"/>
+    <path fill="none" stroke-width="5" d="M84 318 C80 360 86 400 92 446 M186 318 C190 360 184 400 178 446"/>
+    <g transform="rotate(-6 135 210)">
+      <!-- ears -->
+      <path fill="#FFFFFF" d="M96 110 C54 96 50 156 96 158Z"/><path fill="none" stroke-width="4" d="M82 122 Q73 133 82 145"/>
+      <path fill="#FFFFFF" d="M174 110 C216 96 220 156 174 158Z"/><path fill="none" stroke-width="4" d="M188 122 Q197 133 188 145"/>
+      <!-- face -->
+      <path fill="#FFFFFF" d="M91 118 C91 54 179 54 179 118 C179 172 160 204 135 204 C110 204 91 172 91 118Z"/>
+      <!-- no bangs: the hair parts in the centre and sweeps down to the temples, leaving the forehead open -->
+      <path fill="#111" d="M135 62 C118 66 100 84 94 116 L84 122 C76 96 80 64 102 50 C116 42 128 42 135 46 C142 42 154 42 168 50 C190 64 194 96 186 122 L176 116 C170 84 150 66 135 62Z"/>
+      <!-- brows, smiling eyes, nose, open smile -->
+      <path fill="none" stroke-width="4.5" d="M104 116 Q114 108 124 113 M146 113 Q156 108 166 116"/>
+      <path fill="none" stroke-width="5.5" d="M106 140 Q115 129 124 140 M146 140 Q155 129 164 140"/>
+      <path fill="none" stroke-width="4" d="M138 146 Q132 157 139 160"/>
+      <path fill="#111" stroke-width="4" d="M120 170 Q135 189 150 170 Q135 175 120 170Z"/>
+    </g>
+    <!-- a peace sign by the cheek; the elbow is out of the picture below -->
+    <path fill="#FFFFFF" d="M226 446 C219 390 208 320 198 266 L230 262 C242 318 258 390 274 446"/>
+    <rect fill="#FFFFFF" x="-9" y="-56" width="18" height="62" rx="9" transform="translate(202 226) rotate(-14)"/>
+    <rect fill="#FFFFFF" x="-9" y="-60" width="18" height="66" rx="9" transform="translate(221 225) rotate(10)"/>
+    <path fill="#FFFFFF" d="M194 270 C184 256 184 234 193 222 C205 216 222 216 232 220 C242 232 240 254 230 266 C218 274 204 274 194 270Z"/>
+    <path fill="none" stroke-width="4.5" d="M213 235 Q223 227 233 237 M190 246 Q204 237 218 248"/>
+  </g>
+</svg>

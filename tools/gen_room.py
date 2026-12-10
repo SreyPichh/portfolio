@@ -1055,7 +1055,7 @@ w('''
 # --- row 3 right: books + photo frame
 s = ''.join(book(x, 630, wd, h, c) for x, wd, h, c in [(318, 15, 74, '#A3CB8B'), (334, 13, 82, '#F4EEE2'), (348, 17, 70, '#8BA6E2'), (366, 12, 78, '#E58C8C'), (379, 15, 66, '#BEB2F0')])
 w(f'''        <g class="c-sm">{s}</g>
-        <!-- a rounded walnut frame with a cream mat, holding the same portrait as the About page polaroid -->
+        <!-- a rounded walnut frame with a cream mat, holding a second pose of the About page portrait (a peace sign), on the same paper -->
         <g class="c-sm" transform="rotate(-3 422 630)">
           <rect x="397.6" y="569.6" width="52" height="61" rx="9" fill="#000" opacity=".14"/>
           <rect x="396" y="568" width="52" height="61" rx="9" fill="url(#gWalnut)"/>
@@ -1067,7 +1067,7 @@ w(f'''        <g class="c-sm">{s}</g>
           <rect x="410.2" y="584.2" width="23.6" height="29.8" fill="url(#gAboutPaper)"/>
           <radialGradient id="gAboutSun"><stop offset="0" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset=".6" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
           <ellipse cx="417.3" cy="584.2" rx="28.3" ry="20.9" fill="url(#gAboutSun)" clip-path="url(#shelfPhoto)"/>
-          <image href="assets/portrait.png" x="413.57" y="586" width="16.86" height="28.6" clip-path="url(#shelfPhoto)" style="mix-blend-mode:multiply"/>
+          <image href="assets/portrait-peace.svg" x="413.55" y="586" width="16.9" height="28.6" clip-path="url(#shelfPhoto)" style="mix-blend-mode:multiply"/>
           <path d="M401.4 578 Q401.4 573.4 406 573.4 H438" stroke="#FFFFFF" stroke-width=".8" fill="none" opacity=".7"/>
         </g>''')
 # --- row 4 (bottom): books on the left, a little glow-in-the-dark figure collection on the right
